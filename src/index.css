@@ -259,12 +259,14 @@
   left: var(--certificate-preview-left);
   display: flex;
   width: min(18rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 1.5rem);
   flex-direction: column;
   gap: 0.55rem;
   padding: 0.55rem;
   border: 1px solid rgb(255 255 255 / 65%);
   border-radius: 1rem;
   visibility: hidden;
+  overflow-y: auto;
   opacity: 0;
   pointer-events: none;
   background: rgb(255 255 255 / 48%);
@@ -286,6 +288,8 @@
   text-align: left;
   cursor: pointer;
 }
+.certification__preview[data-placement="top"] { transform: translateY(0.75rem) scale(0.94); transform-origin: 50% 100%; }
+.certification__preview[data-placement="bottom"] { transform-origin: 50% 0%; }
 
 .certification--has-preview:hover .certification__preview,
 .certification--has-preview:focus-visible .certification__preview,
@@ -927,6 +931,7 @@
   .channels li:nth-child(n + 3) { border-top: 1px solid #d9d9d5; }
   .contact-dialog { inset: 0.75rem; }
   .contact-dialog__shell { grid-template-columns: 0.8fr 1.2fr; }
+  .certification__preview { width: min(18rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); }
 }
 @media (max-width: 560px) {
   .neverest-feature { padding: 2rem 1.4rem; }

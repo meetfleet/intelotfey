@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FocusEvent, type PointerEvent, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type PointerEvent, type FormEvent } from "react";
 import EncryptedTextDemoSecond from "@/components/encrypted-text-demo-2";
 
 const publicFile = (file: string) => `${import.meta.env.BASE_URL}${file}`;
@@ -131,6 +131,47 @@ function SectionTitle({
 function CertificationCard({ name, image, kind, credential }: Certification) {
   const certificateDialog = useRef<HTMLDialogElement>(null);
   const certificateTrigger = useRef<HTMLButtonElement>(null);
+  const certificateCard = useRef<HTMLElement>(null);
+
+  const positionCertificatePreview = useCallback(() => {
+    const anchor = certificateCard.current;
+    const previewCard = certificateTrigger.current;
+    if (!anchor || !previewCard) return;
+
+    const triggerBounds = anchor.getBoundingClientRect();
+    const viewportWidth = document.documentElement.clientWidth;
+    const viewportHeight = window.innerHeight;
+    const previewWidth = previewCard.offsetWidth;
+    const previewHeight = previewCard.offsetHeight;
+    const left = Math.min(
+      Math.max(12, triggerBounds.left + (triggerBounds.width - previewWidth) / 2),
+      viewportWidth - previewWidth - 12,
+    );
+    const spaceAbove = triggerBounds.top;
+    const spaceBelow = viewportHeight - triggerBounds.bottom;
+    const placeAbove = spaceBelow < previewHeight && spaceAbove > spaceBelow;
+    const top = placeAbove
+      ? Math.max(12, triggerBounds.top - previewHeight)
+      : Math.min(triggerBounds.bottom, viewportHeight - previewHeight - 12);
+
+    previewCard.style.setProperty("--certificate-preview-left", `${left}px`);
+    previewCard.style.setProperty("--certificate-preview-top", `${top}px`);
+    previewCard.dataset.placement = placeAbove ? "top" : "bottom";
+  }, []);
+
+  useEffect(() => {
+    const updatePosition = () => {
+      if (certificateCard.current?.matches(":hover, :focus-within")) {
+        positionCertificatePreview();
+      }
+    };
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [positionCertificatePreview]);
 
   const openCertificate = (trigger: HTMLButtonElement) => {
     const dialog = certificateDialog.current;
@@ -212,9 +253,12 @@ function CertificationCard({ name, image, kind, credential }: Certification) {
   if (kind === "badge") {
     return (
       <figure
+        ref={certificateCard}
         className="certification certification--has-preview"
         aria-label={name}
         tabIndex={0}
+        onPointerEnter={positionCertificatePreview}
+        onFocus={positionCertificatePreview}
       >
         <img src={asset(image)} alt={`${name} certification badge`} />
         {preview}
@@ -224,10 +268,13 @@ function CertificationCard({ name, image, kind, credential }: Certification) {
 
   return (
     <figure
+      ref={certificateCard}
       className={`certification certification--framed ${
         credential ? "certification--has-preview" : ""
       }`}
       tabIndex={credential ? 0 : undefined}
+      onPointerEnter={positionCertificatePreview}
+      onFocus={positionCertificatePreview}
     >
       <img
         className={`certification__image certification__image--${kind}`}
