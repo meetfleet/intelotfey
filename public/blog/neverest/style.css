@@ -38,12 +38,14 @@ img { display: block; max-width: 100%; }
 @keyframes blink { 50% { opacity: 0.18; } }
 .top__brand { display: grid; width: 42px; height: 46px; place-items: center; }
 .top__brand img { width: 31px; height: 40px; object-fit: contain; }
+.top__brand img { filter: brightness(0); }
 .top__links { display: flex; align-items: center; gap: clamp(0.7rem, 1.5vw, 1.25rem); }
 .top__back { padding: 0.62rem 0.9rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); font-size: 0.82rem; transition: color 180ms ease, background 180ms ease, border-color 180ms ease; }
 .top__back:hover { border-color: var(--ink); color: white; background: var(--ink); }
 .top__social { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; transition: background 180ms ease, transform 180ms ease; }
 .top__social:hover { transform: translateY(-2px); background: var(--wash); }
 .top__social img { width: 20px; height: 20px; object-fit: contain; }
+.top__social[aria-label="LinkedIn profile"] img { filter: brightness(0); }
 .top__social:first-of-type img { width: 22px; height: 22px; }
 .footer__brand { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--ink); }
 .footer__brand img { width: 18px; height: 24px; object-fit: contain; }

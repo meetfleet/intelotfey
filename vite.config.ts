@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
     base: process.env.FIGMA_PUBLIC_URL
       ? `${process.env.FIGMA_PUBLIC_URL}/`
       : process.env.GITHUB_PAGES
-        ? "/intelotfey/"
+        ? "/"
         : "/",
     build: {
       sourcemap: emitSourcemaps ? "inline" : false,

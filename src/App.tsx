@@ -594,6 +594,20 @@ function App() {
             projectUrl="https://gitlab.com/intelotfey/himalaya"
           />
         </div>
+        <article className="neverest-feature" data-reveal>
+          <div className="neverest-feature__copy">
+            <p className="neverest-feature__eyebrow">A field guide · 18 min read</p>
+            <h2>A spy-satellite simulator.<br /><span>Except the data is real.</span></h2>
+            <p>One living globe. Flights, satellites, storms, public cameras, radio, and the questions that connect them. Take a closer look at Neverest and the signals hiding in plain sight.</p>
+            <a className="neverest-feature__link" href={`${import.meta.env.BASE_URL}blog/neverest/index.html`}>Explore the story <span aria-hidden="true">↗</span></a>
+          </div>
+          <a className="neverest-feature__visual" href={`${import.meta.env.BASE_URL}blog/neverest/index.html`} aria-label="Read the Neverest feature story">
+            <img className="neverest-feature__hero" src={publicFile("blog/neverest/media/hero.webp")} alt="Animated Neverest globe with live signal layers" loading="lazy" />
+            <img className="neverest-feature__tile neverest-feature__tile--flight" src={publicFile("blog/neverest/media/flights.webp")} alt="Aircraft and vessels moving across the globe" loading="lazy" />
+            <img className="neverest-feature__tile neverest-feature__tile--weather" src={publicFile("blog/neverest/media/weather.webp")} alt="Animated weather systems across the globe" loading="lazy" />
+            <span className="neverest-feature__stamp">NEVEREST / FIELD NOTES 01</span>
+          </a>
+        </article>
       </section>
 
       <section className="section coming-soon-section">
@@ -630,7 +644,7 @@ function App() {
         <li data-reveal><a className="channel" href="tel:+212628090072"><span className="channel__icon" aria-hidden="true">✆</span><span className="channel__text"><span className="channel__name">Phone</span><span className="channel__hint">+212 628 090 072</span></span><span className="channel__arrow">↗</span></a></li>
         <li data-reveal><a className="channel" href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">↗</span><span className="channel__text"><span className="channel__name">Moroccan Government</span><span className="channel__hint">cg.gov.ma</span></span><span className="channel__arrow">↗</span></a></li>
       </ul>
-      <div className="contact__bottom"><p>✳ &nbsp;Independent creator <span className="contact__copy">© 2026 intelotfi</span></p><p className="contact__motto">Security. Systems. Research.</p><a href="#hero-title">Back to top ↑</a></div>
+      <div className="contact__bottom"><p>Hamza Lotfi · Independent creator <span className="contact__copy">© 2026 Intelotfey</span></p><p className="contact__motto">Security. Systems. Research.</p><a href="#hero-title">Back to top ↑</a></div>
       <p className="contact__mark" aria-hidden="true">intelotfi<span /></p>
     </footer>
     <dialog className="contact-dialog" ref={contactDialog} onClick={(event) => { if (event.target === event.currentTarget) closeContact(); }} onCancel={(event) => { event.preventDefault(); closeContact(); }} aria-labelledby="dialog-title">

@@ -2,7 +2,7 @@
 
 An in-depth field note on [Neverest](https://github.com/meetfleet/neverest): the open-source 3D globe that brings public signals into one explorable picture. Follow a live aircraft, ride inside a tracked flight, inspect a satellite pass, replay the weather, ask the scene a question, or let an agent work with the same globe.
 
-**[Read the full story](https://meetfleet.github.io/intelotfey/blog/neverest/)** · **[Explore the Neverest source](https://github.com/meetfleet/neverest)**
+**[Read the full story](https://intelotfey.com/blog/neverest/)** · **[Explore the Neverest source](https://github.com/meetfleet/neverest)**
 
 ## The whole planet, one signal at a time
 
@@ -41,7 +41,7 @@ The globe can look cinematic; the data still needs context. Feeds can be delayed
 
 The keyless baseline runs locally in a browser. Optional provider keys unlock additional layers and map styles, with the project documenting what each one enables, how credentials are stored, and where costs can arise. The source is open to inspection and extension.
 
-**[Read the long-form Neverest feature](https://meetfleet.github.io/intelotfey/blog/neverest/)** · **[Quick start in the source README](https://github.com/meetfleet/neverest#-quick-start)**
+**[Read the long-form Neverest feature](https://intelotfey.com/blog/neverest/)** · **[Quick start in the source README](https://github.com/meetfleet/neverest#-quick-start)**
 
 ### Media credit
 
