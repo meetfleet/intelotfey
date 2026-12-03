@@ -20,8 +20,8 @@ const certifications: Certification[] = [
     image: "0cd11.svg",
     kind: "badge",
     credential: {
-      slug: "ewptx",
-      title: "Web Application Penetration Tester eXtreme",
+      slug: "acfe",
+      title: "Certified Fraud Examiner",
     },
   },
   {
@@ -38,8 +38,8 @@ const certifications: Certification[] = [
     image: "56e47.png",
     kind: "logo",
     credential: {
-      slug: "comptia",
-      title: "CompTIA Security+",
+      slug: "icip",
+      title: "Industrial Cybersecurity Professional",
     },
   },
   {
@@ -47,8 +47,8 @@ const certifications: Certification[] = [
     image: "609d7.png",
     kind: "logo",
     credential: {
-      slug: "network-defense",
-      title: "Cisco Network Defense",
+      slug: "comptia",
+      title: "CompTIA Security+",
     },
   },
   {
@@ -56,8 +56,8 @@ const certifications: Certification[] = [
     image: "413b2.png",
     kind: "logo",
     credential: {
-      slug: "icip",
-      title: "Industrial Cybersecurity Professional",
+      slug: "network-defense",
+      title: "Cisco Network Defense",
     },
   },
   {
@@ -65,8 +65,8 @@ const certifications: Certification[] = [
     image: "09805.png",
     kind: "portrait",
     credential: {
-      slug: "crtp",
-      title: "Certified Red Team Professional",
+      slug: "ewptx",
+      title: "Web Application Penetration Tester eXtreme",
     },
   },
   {
@@ -74,8 +74,8 @@ const certifications: Certification[] = [
     image: "1d184.png",
     kind: "logo",
     credential: {
-      slug: "acfe",
-      title: "Certified Fraud Examiner",
+      slug: "crtp",
+      title: "Certified Red Team Professional",
     },
   },
   { name: "EC-Council", image: "799f1.png", kind: "logo" },
