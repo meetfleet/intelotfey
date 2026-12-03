@@ -209,6 +209,7 @@ function ToolCard({
   nameAsset,
   markAsset,
   projectUrl,
+  storyUrl,
   markClass = "",
 }: {
   title: string;
@@ -217,6 +218,7 @@ function ToolCard({
   nameAsset: string;
   markAsset: string;
   projectUrl: string;
+  storyUrl?: string;
   markClass?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -295,6 +297,11 @@ function ToolCard({
           <span aria-hidden="true" />
           Motion preview
         </span>
+        {storyUrl && (
+          <a className="tool-card__story" href={storyUrl} aria-label={`Read the ${title} project story`}>
+            Read the project story <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </article>
       <a
         className="tool-project__link"
@@ -528,7 +535,7 @@ function App() {
         </div>
       </section>
 
-      <section className="section tools-section">
+      <section className="section tools-section" id="tools-section">
         <SectionTitle title="Skill Tools Peak" />
         <div className="tool-grid" data-parallax="10">
           <ToolCard
@@ -538,6 +545,7 @@ function App() {
             nameAsset="818a1.svg"
             markAsset="a9b0b.svg"
             projectUrl="https://gitlab.com/intelotfey/neverest"
+            storyUrl={`${import.meta.env.BASE_URL}blog/neverest/index.html`}
             markClass="tool-card__mark--neverest"
           />
           <ToolCard

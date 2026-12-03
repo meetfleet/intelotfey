@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>Neverest: a planet full of signals | intelotfi</title>
+    <meta name="description" content="An in-depth field note on Neverest: an open-source 3D globe that brings public signals into one explorable picture." />
+    <meta name="author" content="intelotfi" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Neverest: a planet full of signals" />
+    <meta property="og:description" content="A field note on building a shared, explorable picture from the world's public signals." />
+    <meta property="og:image" content="media/neverest-globe.jpg" />
+    <link rel="canonical" href="https://meetfleet.github.io/intelotfey/blog/neverest/" />
+    <link rel="preload" href="../../fonts/Alliance_No.2-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="page">
+      <header class="top">
+        <a class="logo" href="../../" aria-label="intelotfi home">intelotfi<span class="logo__cursor"></span></a>
+        <a class="top__back" href="../../#contact">About the maker <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <section class="intro" id="top">
+          <p class="eyebrow" data-reveal>Field note · Open-source intelligence</p>
+          <h1 data-reveal>A planet full of signals.</h1>
+          <div class="intro__deck" data-reveal>
+            <p>Aircraft cross borders. Satellites pass overhead. Earthquakes arrive as timestamps and coordinates. A dozen public feeds describe the same planet in different formats, at different speeds, from different points of view.</p>
+            <p>Neverest gives those signals a shared place to meet: an open-source, explorable globe where the distance between a worldwide pattern and one object is a click.</p>
+          </div>
+          <dl class="meta" data-reveal>
+            <div><dt>Reading time</dt><dd>12 <small>min</small></dd></div>
+            <div><dt>Project</dt><dd>Neverest</dd></div>
+            <div><dt>Lens</dt><dd>Public signals</dd></div>
+            <div><dt>Form</dt><dd>Field note</dd></div>
+          </dl>
+        </section>
+
+        <figure class="cover" data-reveal>
+          <img src="media/neverest-globe.jpg" alt="The Neverest interface opens on a dark globe with public signals around the planet" width="720" height="1280" fetchpriority="high" />
+          <figcaption><span>01 / The whole picture</span><span>A globe is more than a map when its objects can answer back.</span></figcaption>
+        </figure>
+
+        <div class="read">
+          <aside class="guide" aria-label="On this page">
+            <p class="mono">On this page</p>
+            <nav class="guide__list">
+              <a href="#why"><span>01</span> The signal problem</a>
+              <a href="#interface"><span>02</span> From globe to object</a>
+              <a href="#layers"><span>03</span> One surface, many layers</a>
+              <a href="#ask"><span>04</span> Ask the world</a>
+              <a href="#uncertainty"><span>05</span> Where the picture ends</a>
+              <a href="#local"><span>06</span> Local by design</a>
+              <a href="#next"><span>07</span> A foundation to extend</a>
+            </nav>
+            <p class="guide__note">A practical reading of a living project. Data availability and provider terms can change; check the source project for current details.</p>
+          </aside>
+
+          <article class="body">
+            <section class="sec" id="why" data-reveal>
+              <p class="kicker">01 / The signal problem</p>
+              <h2>The world is already publishing clues.</h2>
+              <p class="lead">A flight transponder says where an aircraft is. A satellite catalog describes what is crossing the sky. Seismographs register a tremor. Weather imagery shows a system gathering over water. A road camera offers a narrow, very local view. Each is useful. None, on its own, is the world.</p>
+              <p>The difficulty is not a shortage of data. It is the gap between sources. Every feed arrives with its own vocabulary, update rhythm, precision, coverage, and interface. An analyst or curious observer has to remember which map to open, which timestamp to trust, and whether the thing on one screen is related to the thing on another.</p>
+              <p>Neverest starts from a simple premise: <b>location is a common language.</b> Put public signals on the same three-dimensional surface, and moving between them becomes an act of looking rather than a series of context switches.</p>
+              <blockquote>“The planet is broadcasting. The interface should help us listen without pretending every signal says the same thing.”</blockquote>
+              <figure class="fig">
+                <img src="media/neverest-demo.gif" alt="Animated overview of the Neverest globe and its public signal layers" width="400" height="711" loading="lazy" />
+                <figcaption><span>Motion study</span><span>A glimpse of the globe in motion, from the portfolio project preview.</span></figcaption>
+              </figure>
+            </section>
+
+            <section class="sec" id="interface" data-reveal>
+              <p class="kicker">02 / From globe to object</p>
+              <h2>Start wide. Follow what catches your eye.</h2>
+              <p>The globe is the opening view, not the whole experience. It gives a sense of scale: where activity is clustered, where a route crosses a region, how a point sits against terrain and coast. From there, the interface can move closer without losing the global frame.</p>
+              <p>Select an aircraft and follow its track. Inspect an orbital object and its pass. Open a vessel or public camera where those feeds are available. A focus action turns a mark into a working object: the camera follows, a trail can reveal recent movement, and the detail view presents the fields the source actually provides.</p>
+              <figure class="fig">
+                <img src="media/neverest-tracking.jpg" alt="A selected object highlighted on the Neverest globe with its surrounding context" width="720" height="1280" loading="lazy" />
+                <figcaption><span>02 / Attention with context</span><span>Following one object should make its surroundings easier to read.</span></figcaption>
+              </figure>
+              <p>This shift in scale is the heart of the product. A map usually answers “where?” Neverest tries to keep the follow-up questions close: what is nearby, what is moving, which layer is active, and what information is attached to this object?</p>
+              <aside class="note"><b>One click, one handoff.</b><p>A live target is not just a saved camera position. The shareable scene can preserve the view and the selected object, so another person can pick up the same thread.</p></aside>
+            </section>
+
+            <section class="sec" id="layers" data-reveal>
+              <p class="kicker">03 / One surface, many layers</p>
+              <h2>Context arrives in layers.</h2>
+              <p>Neverest brings together a broad set of public and provider-backed sources. Aircraft and military ADS-B traffic, ships, satellites, earthquakes, fire perimeters, weather, public camera locations, radio, transit, news, and recent imagery each contribute a different kind of view. The exact catalogue evolves; the useful design choice is that layers can be enabled, inspected, and composed rather than hidden inside separate products.</p>
+              <div class="layer-grid" role="list" aria-label="Example signal families">
+                <div role="listitem"><span>01</span><b>Movement</b><small>Aircraft · vessels · transit</small></div>
+                <div role="listitem"><span>02</span><b>Orbit</b><small>Satellites · passes · debris</small></div>
+                <div role="listitem"><span>03</span><b>Environment</b><small>Weather · fires · earthquakes</small></div>
+                <div role="listitem"><span>04</span><b>Place</b><small>Cameras · radio · imagery</small></div>
+              </div>
+              <p>Composing layers is not the same as declaring a relationship. A ship and a storm on the same screen are a prompt to look more carefully, not proof of cause. The interface gives the observer a shared frame; interpretation still depends on the source, time, and question.</p>
+              <figure class="fig fig--wide">
+                <img src="media/neverest-sensors.jpg" alt="Sensor-inspired view of the globe with a highlighted event and surrounding signal traces" width="720" height="1280" loading="lazy" />
+                <figcaption><span>03 / A composed view</span><span>Different signals can share a frame while keeping their identities visible.</span></figcaption>
+              </figure>
+            </section>
+
+            <section class="sec" id="ask" data-reveal>
+              <p class="kicker">04 / Ask the world</p>
+              <h2>Conversation can become a map action.</h2>
+              <p>Voice and chat make the globe feel less like a dashboard full of switches and more like a place you can ask about. A question can help find a place, narrow a set of objects, or stage a view. A spoken annotation can become a mark, route, or boundary on the shared canvas.</p>
+              <p>There is an important distinction here: the model is an interface to the map, not an authority over the data. A useful answer should point back to the visible objects and their source context. If a feed is stale or a layer has fallen back, the product should say so rather than let fluent language make the uncertainty disappear.</p>
+              <aside class="quote-panel"><span class="mono">A better interaction loop</span><p><b>Ask</b> a question. <b>See</b> the resulting objects. <b>Inspect</b> the sources. <b>Adjust</b> the view and continue.</p></aside>
+              <p>Agents can use the same idea through the local MCP server: ask for a place or a view, and have the live globe become part of the conversation. The map stays the shared visual ground between a person, a question, and the objects it surfaces.</p>
+            </section>
+
+            <section class="sec" id="uncertainty" data-reveal>
+              <p class="kicker">05 / Where the picture ends</p>
+              <h2>Precision is a promise. Estimates are a different kind of thing.</h2>
+              <p>A live globe can look authoritative because it is detailed. That makes honest limits part of the interface, not a footnote. Public sources vary in delay and completeness. Coverage changes by region. Some layers depend on optional keys or a provider’s service being available.</p>
+              <p>Some visualizations are explicitly estimates. Road traffic may be simulated along real roads from aggregate location data. Public camera positions can be approximate until someone calibrates the pose. Launch or transit representations can use coarse models. Those can still help orient a view, but they should not be mistaken for a direct measurement.</p>
+              <div class="confidence" role="note"><div><span class="confidence__dot confidence__dot--live"></span><b>Observed feed</b><p>A source reports a value or location. It may still be delayed, incomplete, or temporarily unavailable.</p></div><div><span class="confidence__dot confidence__dot--estimate"></span><b>Estimated layer</b><p>A model or prior helps place the information. Treat the visualization as an aid to orientation.</p></div><div><span class="confidence__dot confidence__dot--human"></span><b>Interpretation</b><p>Meaning and causation require context. A shared map is evidence to inspect, not a conclusion by itself.</p></div></div>
+              <p>That separation matters most when the picture is dramatic. A sensor-style rendering, tactical frame, or glowing path can make a weak signal feel strong. Neverest’s strongest version is the one that pairs visual clarity with plain language about provenance and uncertainty.</p>
+            </section>
+
+            <section class="sec" id="local" data-reveal>
+              <p class="kicker">06 / Local by design</p>
+              <h2>Explore the picture on your own machine.</h2>
+              <p>Neverest is designed to run locally in a browser, with source code that can be inspected and extended. The baseline experience has keyless sources; some optional capabilities use provider credentials or metered services. That distinction lets a newcomer begin exploring while keeping the cost and data choices visible.</p>
+              <p>Local-first execution is also a useful boundary. A person can inspect the code, choose which providers to configure, and understand what remains on their machine. Where a capability does require a private key, the project documents how it is handled instead of asking users to treat a browser bundle as a safe place for secrets.</p>
+              <aside class="note note--dark"><b>Try it yourself.</b><p>The source project documents Pinokio, terminal, and Docker paths, along with provider setup and current data-source terms. For the latest setup instructions, use the project README rather than relying on an older copy of this article.</p><a href="https://github.com/meetfleet/neverest#-quick-start" target="_blank" rel="noreferrer">Neverest quick start <span aria-hidden="true">↗</span></a></aside>
+            </section>
+
+            <section class="sec" id="next" data-reveal>
+              <p class="kicker">07 / A foundation to extend</p>
+              <h2>The interesting part is what the shared frame makes possible.</h2>
+              <p>Once the globe can accept a layer, a new idea does not need to become a separate product. A city pack, an additional data source, a visual style, a custom annotation, a field-specific workflow: each can extend the same canvas. The project’s modular structure turns contribution into a practical question: what signal do you need, where does it come from, and how should its limits be shown?</p>
+              <p>That is a more durable ambition than collecting feeds for their own sake. A useful globe helps people move between scales, preserve the thread of an investigation, and share a view that another person can inspect. It gives a complex system a surface that can be questioned.</p>
+              <p>Neverest is still an evolving open-source client, not a hardened production service. Its signal catalogue and providers change, and each dataset carries its own terms. The project works best as a foundation for exploration: take the picture apart, understand the sources, and add the pieces that matter to your work.</p>
+              <div class="end-card"><p class="mono">The window through which we see our world</p><h2>Track the world.<br />Keep your bearings.</h2><div class="end-card__links"><a href="https://github.com/meetfleet/neverest" target="_blank" rel="noreferrer">View Neverest on GitHub <span>↗</span></a><a href="../../#tools-section">Back to the portfolio <span>↗</span></a></div></div>
+            </section>
+          </article>
+        </div>
+      </main>
+      <footer class="footer"><a class="logo" href="../../">intelotfi<span class="logo__cursor"></span></a><span>Security. Systems. Research.</span><a href="#top">Back to top ↑</a></footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
