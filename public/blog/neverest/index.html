@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <title>Neverest: a planet full of signals | intelotfi</title>
-    <meta name="description" content="An in-depth field note on Neverest: an open-source 3D globe that brings public signals into one explorable picture." />
+    <meta name="description" content="A long-form field note on Neverest: live flights, satellites, sensor views, weather, voice, agents, local execution, costs, and the limits of public data on one explorable globe." />
     <meta name="author" content="intelotfi" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Neverest: a planet full of signals" />
     <meta property="og:description" content="A field note on building a shared, explorable picture from the world's public signals." />
-    <meta property="og:image" content="media/neverest-globe.jpg" />
+    <meta property="og:image" content="media/hero.webp" />
     <link rel="canonical" href="https://meetfleet.github.io/intelotfey/blog/neverest/" />
     <link rel="preload" href="../../fonts/Alliance_No.2-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
@@ -26,23 +26,23 @@
 
       <main>
         <section class="intro" id="top">
-          <p class="eyebrow" data-reveal>Field note · Open-source intelligence</p>
-          <h1 data-reveal>A planet full of signals.</h1>
+          <p class="eyebrow" data-reveal>Long read · A field guide to Neverest</p>
+          <h1 data-reveal>A spy satellite simulator. Except the data is real.</h1>
           <div class="intro__deck" data-reveal>
-            <p>Aircraft cross borders. Satellites pass overhead. Earthquakes arrive as timestamps and coordinates. A dozen public feeds describe the same planet in different formats, at different speeds, from different points of view.</p>
-            <p>Neverest gives those signals a shared place to meet: an open-source, explorable globe where the distance between a worldwide pattern and one object is a click.</p>
+            <p>Aircraft cross borders. Satellites pass overhead. Earthquakes arrive as timestamps and coordinates. Public cameras look out over roads and city blocks. Each feed describes a different slice of the same planet.</p>
+            <p>Neverest gives those signals a shared place to meet: a live, open-source globe you can navigate by hand, by voice, or through an agent. Start at planetary scale, then follow one object until its context comes into focus.</p>
           </div>
           <dl class="meta" data-reveal>
-            <div><dt>Reading time</dt><dd>12 <small>min</small></dd></div>
+            <div><dt>Reading time</dt><dd>18 <small>min</small></dd></div>
             <div><dt>Project</dt><dd>Neverest</dd></div>
-            <div><dt>Lens</dt><dd>Public signals</dd></div>
-            <div><dt>Form</dt><dd>Field note</dd></div>
+            <div><dt>Lens</dt><dd>Planet-scale OSINT</dd></div>
+            <div><dt>Form</dt><dd>Product field guide</dd></div>
           </dl>
         </section>
 
         <figure class="cover" data-reveal>
-          <img src="media/neverest-globe.jpg" alt="The Neverest interface opens on a dark globe with public signals around the planet" width="720" height="1280" fetchpriority="high" />
-          <figcaption><span>01 / The whole picture</span><span>A globe is more than a map when its objects can answer back.</span></figcaption>
+          <img src="media/hero.webp" alt="Animated hero view of the Neverest signal globe" width="760" height="428" fetchpriority="high" />
+          <figcaption><span>01 / Start with the whole picture</span><span>The planet is broadcasting. Neverest gives those signals a shared place.</span></figcaption>
         </figure>
 
         <div class="read">
@@ -50,14 +50,19 @@
             <p class="mono">On this page</p>
             <nav class="guide__list">
               <a href="#why"><span>01</span> The signal problem</a>
-              <a href="#interface"><span>02</span> From globe to object</a>
-              <a href="#layers"><span>03</span> One surface, many layers</a>
-              <a href="#ask"><span>04</span> Ask the world</a>
-              <a href="#uncertainty"><span>05</span> Where the picture ends</a>
-              <a href="#local"><span>06</span> Local by design</a>
-              <a href="#next"><span>07</span> A foundation to extend</a>
+              <a href="#first-five"><span>02</span> First five minutes</a>
+              <a href="#interface"><span>03</span> Follow the object</a>
+              <a href="#sensors"><span>04</span> The sensor palette</a>
+              <a href="#weather"><span>05</span> Weather through time</a>
+              <a href="#layers"><span>06</span> The layer catalogue</a>
+              <a href="#ask"><span>07</span> Voice, chat & MCP</a>
+              <a href="#director"><span>08</span> Draw and direct</a>
+              <a href="#craft"><span>09</span> The hidden craft</a>
+              <a href="#local"><span>10</span> Local, keys & cost</a>
+              <a href="#uncertainty"><span>11</span> Boundaries and limits</a>
+              <a href="#next"><span>12</span> Extend the canvas</a>
             </nav>
-            <p class="guide__note">A practical reading of a living project. Data availability and provider terms can change; check the source project for current details.</p>
+            <p class="guide__note">A feature guide drawn from the project README. Feeds, features, keys, and provider terms evolve; check the source repository for current details.</p>
           </aside>
 
           <article class="body">
@@ -69,26 +74,64 @@
               <p>Neverest starts from a simple premise: <b>location is a common language.</b> Put public signals on the same three-dimensional surface, and moving between them becomes an act of looking rather than a series of context switches.</p>
               <blockquote>“The planet is broadcasting. The interface should help us listen without pretending every signal says the same thing.”</blockquote>
               <figure class="fig">
-                <img src="media/neverest-demo.gif" alt="Animated overview of the Neverest globe and its public signal layers" width="400" height="711" loading="lazy" />
-                <figcaption><span>Motion study</span><span>A glimpse of the globe in motion, from the portfolio project preview.</span></figcaption>
+                <img src="media/voice.webp" alt="Animated globe view that introduces natural-language questions and visual answers" width="480" height="270" loading="lazy" />
+                <figcaption><span>Motion study / Ask the planet</span><span>Voice can turn a question into visible map actions and annotations.</span></figcaption>
               </figure>
             </section>
 
+            <section class="sec" id="first-five" data-reveal>
+              <p class="kicker">02 / The first five minutes</p>
+              <h2>Eight small moves reveal the shape of the product.</h2>
+              <p class="lead">The best first run is not a tour of every switch. It is a short sequence that moves from one live object to a wider system, then gives you the controls to change how you see it.</p>
+              <ol class="steps">
+                <li><b>Light up the sky.</b><span>Enable Live Flights. Aircraft draw on the globe with their available telemetry and detection overlay.</span></li>
+                <li><b>Pick one aircraft.</b><span>The camera locks on, its path becomes visible, and a live detail card comes forward.</span></li>
+                <li><b>Take the controls.</b><span>Enter Cockpit and ride the terrain under the tracked flight. Change the sensor look while the scene moves.</span></li>
+                <li><b>Visit a busy airport.</b><span>Search a place and descend to taxiways, grounded aircraft, and trails where the feeds support them.</span></li>
+                <li><b>Look through a camera.</b><span>Camera locations project into the city; a viewshed can show estimated coverage and blind spots.</span></li>
+                <li><b>Track the ISS.</b><span>Switch to Satellites, select the station, inspect its orbit, then follow at orbital distance.</span></li>
+                <li><b>Change the optics.</b><span>Use keys 1–6 to change sensor styles, or toggle the HUD and detection layer.</span></li>
+                <li><b>Come home.</b><span>Reset to the full globe whenever the detail gets too narrow.</span></li>
+              </ol>
+              <p>With an OpenAI key configured, a voice prompt can join this sequence: <code>“Take me to LAX and select the nearest airborne aircraft.”</code> The point is not that a model knows more than the data. The point is that one sentence can change the scene, then leave the result there for you to inspect.</p>
+              <figure class="fig"><img src="media/flights.webp" alt="Animated live aircraft and vessel tracking view" width="480" height="270" loading="lazy" /><figcaption><span>Start with movement</span><span>Click a contact to keep its live context in view.</span></figcaption></figure>
+            </section>
+
             <section class="sec" id="interface" data-reveal>
-              <p class="kicker">02 / From globe to object</p>
+              <p class="kicker">03 / From globe to object</p>
               <h2>Start wide. Follow what catches your eye.</h2>
               <p>The globe is the opening view, not the whole experience. It gives a sense of scale: where activity is clustered, where a route crosses a region, how a point sits against terrain and coast. From there, the interface can move closer without losing the global frame.</p>
               <p>Select an aircraft and follow its track. Inspect an orbital object and its pass. Open a vessel or public camera where those feeds are available. A focus action turns a mark into a working object: the camera follows, a trail can reveal recent movement, and the detail view presents the fields the source actually provides.</p>
-              <figure class="fig">
-                <img src="media/neverest-tracking.jpg" alt="A selected object highlighted on the Neverest globe with its surrounding context" width="720" height="1280" loading="lazy" />
-                <figcaption><span>02 / Attention with context</span><span>Following one object should make its surroundings easier to read.</span></figcaption>
-              </figure>
+              <figure class="fig"><img src="media/satellites.webp" alt="Animated satellite catalog and orbital objects around the globe" width="480" height="270" loading="lazy" /><figcaption><span>Attention with context</span><span>A selection can stay connected to the wider orbital picture.</span></figcaption></figure>
               <p>This shift in scale is the heart of the product. A map usually answers “where?” Neverest tries to keep the follow-up questions close: what is nearby, what is moving, which layer is active, and what information is attached to this object?</p>
               <aside class="note"><b>One click, one handoff.</b><p>A live target is not just a saved camera position. The shareable scene can preserve the view and the selected object, so another person can pick up the same thread.</p></aside>
             </section>
 
+            <section class="sec" id="sensors" data-reveal>
+              <p class="kicker">04 / The sensor palette</p>
+              <h2>Change the optics. Keep the scene.</h2>
+              <p>Neverest treats visual style as an instrument. CRT, night vision, thermal FLIR, and other sensor looks can be applied over the same globe rather than replacing it with separate screens. The world underneath remains the same; contrast, color, and overlays change what your eye notices first.</p>
+              <p>That makes the palette useful for more than atmosphere. Detection boxes can put IDs around objects in view. A military-style HUD can expose scene telemetry. A flight can move from third-person follow into a rendered cockpit, then switch from NVG to Ironbow FLIR without dropping the track.</p>
+              <p>The interface also gives local scale to a planetary scene. The project describes a 250 km contact roster, a selection card, and 122 procedural vehicle models rendered life-size by type. Nearby traffic can move from a simple glyph to a 3D aircraft, ship, bus, tram, or train when it comes close to the camera.</p>
+              <div class="feature-pair"><figure class="fig"><img src="media/cockpit.webp" alt="Rendered cockpit perspective over a 3D airport" width="480" height="270" loading="lazy" /><figcaption><span>Cockpit view</span><span>Follow a flight from inside the scene.</span></figcaption></figure><figure class="fig"><img src="media/cameras.webp" alt="Public camera coverage and view locations in the city" width="480" height="270" loading="lazy" /><figcaption><span>Public camera mesh</span><span>Locations and viewsheds make coverage visible.</span></figcaption></figure></div>
+              <p>A camera feed is not just a rectangle pasted over a map. Where supported, its position is projected into the 3D city. A viewshed is an estimate of where that camera can see, and where the geometry puts it out of view. That turns camera coverage into something you can reason about spatially while keeping the estimate visible as an estimate.</p>
+              <p>For radio-frequency work, the same principle applies: connect an SDR and visualize what your receiver is detecting. For radio listening, query near a place and tune across a large station catalog. These are different signals, but they can be explored through the same spatial frame.</p>
+              <figure class="fig"><img src="media/sdr.webp" alt="Animated radio-frequency and software-defined radio visualization" width="480" height="270" loading="lazy" /><figcaption><span>Bring your own receiver</span><span>RF activity can become another layer of the scene.</span></figcaption></figure>
+            </section>
+
+            <section class="sec" id="weather" data-reveal>
+              <p class="kicker">05 / Weather through time</p>
+              <h2>The globe can move through a forecast and a record.</h2>
+              <p>Weather is more than a colored layer at the end of the controls. Neverest puts forecast flow and observed imagery on one world timeline. Ten-metre wind from NOAA GFS or ECMWF IFS can animate across the globe, with optional color fields for speed, temperature, or pressure and a reading at the map center.</p>
+              <p>Observed rain radar, satellite clouds, and lightning density can be replayed: drag back through the timeline, press play, and return to live. Cyclone advisories add forecast tracks and uncertainty cones where available; warnings elsewhere use the published danger areas. The different encodings help distinguish a measured observation from a forecast path.</p>
+              <p>Recent imagery adds another kind of time. Draw a search area around an event and request available Sentinel-2 scenes, draped over the terrain. The map does not flatten the difference between a picture captured on a previous pass and a live feed: the time and provenance are part of the story.</p>
+              <figure class="fig"><img src="media/weather.webp" alt="Animated weather layers, clouds, and storm tracks over the globe" width="480" height="270" loading="lazy" /><figcaption><span>Weather, in motion</span><span>Forecast wind and observed layers share a navigable timeline.</span></figcaption></figure>
+              <figure class="fig"><img src="media/imagery.webp" alt="Recent satellite imagery draped over terrain in Neverest" width="480" height="270" loading="lazy" /><figcaption><span>Recent imagery</span><span>A selected area can lead to an image layer on the 3D surface.</span></figcaption></figure>
+              <p>Traffic uses a related but different model. Where supported, flow colors are simulated along real roads from aggregate speed data. That can show a congestion pattern, but it is not a count of individual vehicles and not a direct observation of every car.</p>
+            </section>
+
             <section class="sec" id="layers" data-reveal>
-              <p class="kicker">03 / One surface, many layers</p>
+              <p class="kicker">06 / One surface, many layers</p>
               <h2>Context arrives in layers.</h2>
               <p>Neverest brings together a broad set of public and provider-backed sources. Aircraft and military ADS-B traffic, ships, satellites, earthquakes, fire perimeters, weather, public camera locations, radio, transit, news, and recent imagery each contribute a different kind of view. The exact catalogue evolves; the useful design choice is that layers can be enabled, inspected, and composed rather than hidden inside separate products.</p>
               <div class="layer-grid" role="list" aria-label="Example signal families">
@@ -98,45 +141,95 @@
                 <div role="listitem"><span>04</span><b>Place</b><small>Cameras · radio · imagery</small></div>
               </div>
               <p>Composing layers is not the same as declaring a relationship. A ship and a storm on the same screen are a prompt to look more carefully, not proof of cause. The interface gives the observer a shared frame; interpretation still depends on the source, time, and question.</p>
-              <figure class="fig fig--wide">
-                <img src="media/neverest-sensors.jpg" alt="Sensor-inspired view of the globe with a highlighted event and surrounding signal traces" width="720" height="1280" loading="lazy" />
-                <figcaption><span>03 / A composed view</span><span>Different signals can share a frame while keeping their identities visible.</span></figcaption>
-              </figure>
+              <div class="catalogue"><div><b>Movement</b><p>Flights, military ADS-B, ships, transit, rail, bikeshare, mapped cameras, and live routes.</p></div><div><b>Orbit & space</b><p>Satellite classes, predicted passes, launch missions, and orbital context.</p></div><div><b>Earth events</b><p>Earthquakes, active fires, fire perimeters, GNSS integrity, news, and mapped infrastructure.</p></div><div><b>Weather</b><p>Forecast wind, radar, satellite clouds, lightning, cyclones, and historical views.</p></div><div><b>Place & imagery</b><p>3D basemaps, satellite imagery, recent Sentinel-2 scenes, cameras, OSM places, and directions.</p></div><div><b>Audio & RF</b><p>World radio, camera audio where available, and connections to a user's own SDR.</p></div></div>
+              <p>Each group is a way into the scene, not a claim that the data shares one update rate. Feeds can refresh at different intervals; some need a free signup, a paid key, or a local provider configuration. The layer row and the source catalog explain those requirements instead of making the first screen depend on a complete credential setup.</p>
+              <figure class="fig"><img src="media/transit.webp" alt="Animated buses and trains represented on a 3D city map" width="480" height="270" loading="lazy" /><figcaption><span>Transit across cities</span><span>Operator feeds bring vehicles into the shared view where available.</span></figcaption></figure>
+              <p>The catalogue is deliberately broad. A bus in Boston can leave a trail; a train can expose a trip and its route when the operator feed provides it; a satellite can have a predicted pass; a wildlife observation can arrive with creator and license credits. A global interface still needs local data provenance.</p>
+              <p>That last detail matters: when data comes from a community map, a municipal API, an orbital catalog, or an environmental service, the source is part of what the object means. The globe provides a common coordinate system while the source explains how much confidence to place in a particular field.</p>
+            </section>
+
+            <section class="sec" id="radio" data-reveal>
+              <p class="kicker">06a / Beyond the usual map layers</p>
+              <h2>Some signals arrive as sound or as a route.</h2>
+              <p>World radio is a surprisingly intuitive fit for a globe. Ask for stations near a location and the scene can start playing; a tuner lets you move across a catalog of up to 750 stations. This turns “what is happening there?” into an audio question as well as a visual one.</p>
+              <p>Directions go the other way: click a start and end point and the app can draw a street-following drive, walk, or cycle route over the terrain, with turn-by-turn steps. Then fly the camera along the route. No microphone is needed for the map action.</p>
+              <figure class="fig"><img src="media/radio.webp" alt="Animated world radio controls and station selection in Neverest" width="480" height="270" loading="lazy" /><figcaption><span>Audio as a place layer</span><span>Stations can be found relative to the current location.</span></figcaption></figure>
             </section>
 
             <section class="sec" id="ask" data-reveal>
-              <p class="kicker">04 / Ask the world</p>
+              <p class="kicker">07 / Ask the world</p>
               <h2>Conversation can become a map action.</h2>
-              <p>Voice and chat make the globe feel less like a dashboard full of switches and more like a place you can ask about. A question can help find a place, narrow a set of objects, or stage a view. A spoken annotation can become a mark, route, or boundary on the shared canvas.</p>
-              <p>There is an important distinction here: the model is an interface to the map, not an authority over the data. A useful answer should point back to the visible objects and their source context. If a feed is stale or a layer has fallen back, the product should say so rather than let fluent language make the uncertainty disappear.</p>
+              <p>Voice and chat make the globe feel less like a dashboard full of switches and more like a place you can ask about. A question can move the camera, enable a layer, search for a place, inspect a selected object, filter a set, or stage a scene. A spoken annotation can become a real boundary polygon, line, pin, or connector on the canvas.</p>
+              <p>In the project README, example prompts include <code>“How many flights are over Texas right now?”</code>, <code>“Which ships are headed to Oakland?”</code>, <code>“When does the ISS pass over next?”</code>, and <code>“What’s this?”</code> after selecting a plane, ship, or datacenter. The agent can use the scene it is looking at: coordinates, place labels, active layers, view scale, and the selected entity’s live telemetry.</p>
+              <p>It can also direct the camera. Ask it to orbit an area, fly a route that was just drawn, frame planes overhead, enter Cockpit, change the visual style, or reset to the globe. The app describes a tool set of 35 commands (34 unless an Overpass server is configured), organized around directing, annotating, interrogating, and operating the scene.</p>
               <aside class="quote-panel"><span class="mono">A better interaction loop</span><p><b>Ask</b> a question. <b>See</b> the resulting objects. <b>Inspect</b> the sources. <b>Adjust</b> the view and continue.</p></aside>
-              <p>Agents can use the same idea through the local MCP server: ask for a place or a view, and have the live globe become part of the conversation. The map stays the shared visual ground between a person, a question, and the objects it surfaces.</p>
+              <p>Voice is not the only interface. CHAT sends typed prompts with silent replies and uses the same map actions. The standalone app supports OpenAI and Gemini for voice and chat, with setup choices and tradeoffs described in the project docs. OpenAI-backed voice requires an API key or the explicitly selected same-machine OAuth option; a microphone is not required for typed chat.</p>
+              <p>There is an important distinction here: the model is an interface to the map, not an authority over the data. A useful answer should point back to visible objects and their source context. The agent is instructed to confirm actions only after they succeed and not invent street labels from a blurry image. If a feed is stale or has fallen back, fluent language should not make that uncertainty disappear.</p>
+              <figure class="fig"><img src="media/voice.webp" alt="Natural-language voice question answered with a visual annotation on the Neverest globe" width="480" height="270" loading="lazy" /><figcaption><span>Voice to visible result</span><span>The map remains the place where a response can be checked.</span></figcaption></figure>
+              <h3>A shared scene for agents</h3>
+              <p>Neverest also runs as a local MCP server. Claude Desktop, Codex, or ChatGPT desktop can ask it to show a place; the live globe opens in the conversation as the visual counterpart to the tool call. The agent can query the same scene and contribute findings to a shared canvas rather than returning an isolated text answer.</p>
+              <p>The important design choice is continuity: human hands, voice, chat, and an agent all work with the same map state. The camera and active layers become shared context, not a hidden detail each interface has to reconstruct.</p>
+              <figure class="fig"><img src="media/mcp.webp" alt="An AI agent and the Neverest globe sharing scene context through MCP" width="480" height="270" loading="lazy" /><figcaption><span>Same globe, another operator</span><span>MCP connects agent prompts to the local visual scene.</span></figcaption></figure>
+            </section>
+
+            <section class="sec" id="director" data-reveal>
+              <p class="kicker">08 / Draw, direct, and hand off</p>
+              <h2>The map can be a whiteboard and a camera rig.</h2>
+              <p>Director Mode lets you author directly on the world: outline a state, sketch a route, pin a place, connect two locations, or place notes where they belong. Choose an area, line, or pin, set its color, click the real-world vertices, and keep the geometry around as you continue working. Shapes can be named, recolored, hidden, or used as a destination.</p>
+              <p>The voice whiteboard uses the same idea. Ask for the outline of Texas and it draws the boundary; ask for the distance from the Eiffel Tower to the Louvre and it can place a connector arrow while speaking the distance. The annotation persists until it is cleared.</p>
+              <p>Then there is the camera. A scene director can capture cinematic tours for a clip or demo, while a shareable scene can preserve camera anchors, authored moves, and data packs. A scene file or URL can turn a one-off exploration into a repeatable presentation.</p>
+              <p>Share Links can serialize the camera, visual style, enabled layers, and even a tracked target. That difference is subtle but important: sharing a view of a live object can hand someone the thread rather than leaving them with a static screenshot of where the camera once was.</p>
+              <figure class="fig"><img src="media/director.webp" alt="Neverest Director Mode drawing shapes and annotations on the globe" width="480" height="270" loading="lazy" /><figcaption><span>Author the scene</span><span>Draw, annotate, and save a camera move with the same spatial context.</span></figcaption></figure>
+              <p>A bundled Nepal flood scene illustrates the same capability with a specific event: the Bhote Koshi replay combines a flood path, witness sources, and before-and-after imagery. Its included data carries non-commercial terms, an important reminder that an open-source client does not make every dataset in its orbit open for every use.</p>
             </section>
 
             <section class="sec" id="uncertainty" data-reveal>
-              <p class="kicker">05 / Where the picture ends</p>
+              <p class="kicker">11 / Where the picture ends</p>
               <h2>Precision is a promise. Estimates are a different kind of thing.</h2>
               <p>A live globe can look authoritative because it is detailed. That makes honest limits part of the interface, not a footnote. Public sources vary in delay and completeness. Coverage changes by region. Some layers depend on optional keys or a provider’s service being available.</p>
               <p>Some visualizations are explicitly estimates. Road traffic may be simulated along real roads from aggregate location data. Public camera positions can be approximate until someone calibrates the pose. Launch or transit representations can use coarse models. Those can still help orient a view, but they should not be mistaken for a direct measurement.</p>
               <div class="confidence" role="note"><div><span class="confidence__dot confidence__dot--live"></span><b>Observed feed</b><p>A source reports a value or location. It may still be delayed, incomplete, or temporarily unavailable.</p></div><div><span class="confidence__dot confidence__dot--estimate"></span><b>Estimated layer</b><p>A model or prior helps place the information. Treat the visualization as an aid to orientation.</p></div><div><span class="confidence__dot confidence__dot--human"></span><b>Interpretation</b><p>Meaning and causation require context. A shared map is evidence to inspect, not a conclusion by itself.</p></div></div>
               <p>That separation matters most when the picture is dramatic. A sensor-style rendering, tactical frame, or glowing path can make a weak signal feel strong. Neverest’s strongest version is the one that pairs visual clarity with plain language about provenance and uncertainty.</p>
+              <p class="lead">The project is explicit about its boundary: people are not a query type.</p>
+              <p>Neverest models events, assets, infrastructure, and systems: aircraft, vessels, satellites, fires, cameras, cities. It does not build named-person search, face recognition, or features for tracking individuals. Pull requests that cross that boundary are not welcome. That is a product decision as much as a statement of values: the object of inquiry is the public system, not a private person.</p>
+              <aside class="warning"><b>Exploratory visualization, not an operational instrument.</b><p>Neverest states that data may be delayed, incomplete, modeled, inferred, or wrong. Do not use it for flight or maritime navigation, emergency response, medical or health decisions, investment decisions, or other safety-critical decisions. Verify important information with authoritative sources.</p></aside>
+            </section>
+
+            <section class="sec" id="craft" data-reveal>
+              <p class="kicker">09 / The hidden craft</p>
+              <h2>A globe full of layers only works if the seams hold.</h2>
+              <p>The product has to reconcile object identity, map scale, altitude, refresh cadence, and visual density. A plane at cruising altitude, a bus on a street, a camera bolted to a building, and a satellite in orbit cannot all be drawn with one set of assumptions. Labels need to face the camera. Nearby objects need more detail. High-altitude objects need distance and orbit context. City layers need to sit against terrain instead of floating above it.</p>
+              <p>The source README describes procedural models drawn to life scale by type, with contacts within three kilometres of the camera switching from glyphs to 3D models. Entity heights are aligned to work against the Google 3D tiles so aircraft can sit on airport aprons and cameras at street corners. These are small spatial details, but they decide whether the scene feels like a pile of overlays or a world.</p>
+              <p>Data fetching also needs choreography. Caches and request budgets reduce repeated calls; an OpenSky credit governor and a daily tile budget help keep refreshes from turning curiosity into uncontrolled requests. Cached orbital elements can preserve a working view during an upstream outage, while the interface can identify stale or fallback data instead of pretending it is current.</p>
+              <h3>Live video, with guardrails</h3>
+              <p>Some public camera sources provide live HLS video. The project routes these streams through a server-side proxy rather than loading every video directly in the browser. Its README documents limits on concurrent sessions, retained segments, individual downloads, and request timeouts; unsupported or unsafe playlist references are refused. When a live source fails, the app may use a still, Street View, or synthetic fallback, and the interface should not call that fallback live video.</p>
+              <p>This is less cinematic than saying “every camera is live,” and more useful. Data access is infrastructure. It has memory budgets, timeouts, redirect rules, source origins, and a clean-up path when a viewer closes the stream.</p>
+              <h3>A small enough stack to inspect</h3>
+              <p>The README describes a Vue 3 and Pinia interface, CesiumJS for the globe, and Vite for building the app. Layers, data modules, scene tools, and voice tools have separate homes in the source tree. A contributor can trace a source from its data module into the context store and then into a visible layer, rather than treating the entire globe as an opaque monolith.</p>
+              <aside class="note"><b>Performance claim, in context.</b><p>The project README reports a point-in-time median cold-start of 1.86 seconds on an M5/Chrome capture. It labels that a comparison baseline, not a guarantee. Terrain, provider responses, a browser’s graphics path, and network conditions all shape what a user actually sees.</p></aside>
             </section>
 
             <section class="sec" id="local" data-reveal>
-              <p class="kicker">06 / Local by design</p>
+              <p class="kicker">10 / Local by design</p>
               <h2>Explore the picture on your own machine.</h2>
               <p>Neverest is designed to run locally in a browser, with source code that can be inspected and extended. The baseline experience has keyless sources; some optional capabilities use provider credentials or metered services. That distinction lets a newcomer begin exploring while keeping the cost and data choices visible.</p>
               <p>Local-first execution is also a useful boundary. A person can inspect the code, choose which providers to configure, and understand what remains on their machine. Where a capability does require a private key, the project documents how it is handled instead of asking users to treat a browser bundle as a safe place for secrets.</p>
+              <p>On a normal local setup, the server binds to localhost and Provider Settings accepts requests from the local machine. Private keys such as OpenAI, AISStream, and provider credentials are brokered server-side. Browser-side map keys are the exception: Cesium ion and Google Maps tokens are visible to the browser and should be restricted at their providers.</p>
+              <p>Sharing the server changes that boundary. Binding it to a LAN interface is an explicit opt-in; anyone who can reach a shared instance may be able to use configured provider access. The project calls out host allowlists, trusted peers, rate limits, provider quotas, and billing alerts because a publicly reachable map can become a publicly reachable key broker if it is configured carelessly.</p>
               <aside class="note note--dark"><b>Try it yourself.</b><p>The source project documents Pinokio, terminal, and Docker paths, along with provider setup and current data-source terms. For the latest setup instructions, use the project README rather than relying on an older copy of this article.</p><a href="https://github.com/meetfleet/neverest#-quick-start" target="_blank" rel="noreferrer">Neverest quick start <span aria-hidden="true">↗</span></a></aside>
+              <h3>Keys are upgrades, not the entry ticket</h3>
+              <p>The README describes many layers available with no signup: flights, satellites, earthquakes, public cameras, radio, transit, directions, several weather products, and more. Some providers offer a free tier that requires registration. Photorealistic 3D, global ships, active fires, voice, and certain news or search paths can require keys; direct Google maps and some AI usage are metered. Exact quotas and prices change, so the project points readers to provider terms and its current key guide rather than promising a permanent price.</p>
+              <p>For API-key voice, the current README describes a live usage readout, model toggle, warning threshold, and hard cap. The optional same-machine ChatGPT/Codex OAuth route is experimental and has no API-dollar estimate or equivalent spend cap. Those differences are the sort of operational detail worth understanding before opening a microphone or billing-enabled key.</p>
             </section>
 
             <section class="sec" id="next" data-reveal>
-              <p class="kicker">07 / A foundation to extend</p>
+              <p class="kicker">12 / A foundation to extend</p>
               <h2>The interesting part is what the shared frame makes possible.</h2>
               <p>Once the globe can accept a layer, a new idea does not need to become a separate product. A city pack, an additional data source, a visual style, a custom annotation, a field-specific workflow: each can extend the same canvas. The project’s modular structure turns contribution into a practical question: what signal do you need, where does it come from, and how should its limits be shown?</p>
               <p>That is a more durable ambition than collecting feeds for their own sake. A useful globe helps people move between scales, preserve the thread of an investigation, and share a view that another person can inspect. It gives a complex system a surface that can be questioned.</p>
               <p>Neverest is still an evolving open-source client, not a hardened production service. Its signal catalogue and providers change, and each dataset carries its own terms. The project works best as a foundation for exploration: take the picture apart, understand the sources, and add the pieces that matter to your work.</p>
               <div class="end-card"><p class="mono">The window through which we see our world</p><h2>Track the world.<br />Keep your bearings.</h2><div class="end-card__links"><a href="https://github.com/meetfleet/neverest" target="_blank" rel="noreferrer">View Neverest on GitHub <span>↗</span></a><a href="../../#tools-section">Back to the portfolio <span>↗</span></a></div></div>
+              <p class="source-note">This feature follows the <a href="https://github.com/meetfleet/neverest" target="_blank" rel="noreferrer">Neverest project README</a> and its linked documentation. Product details, feed availability, prices, and provider terms can change. The animated WebP figures are used unchanged as part of this project story; media credits and permissions are documented in the <a href="https://github.com/meetfleet/neverest/blob/main/docs/media/README.md" target="_blank" rel="noreferrer">source repository’s media note</a>.</p>
             </section>
           </article>
         </div>

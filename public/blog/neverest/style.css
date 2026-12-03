@@ -96,6 +96,23 @@ img { display: block; max-width: 100%; }
 .note--dark b { color: white; }
 .sec .note--dark p { color: rgb(255 255 255 / 70%); }
 .note--dark a { display: inline-flex; gap: 0.8rem; margin-top: 1rem; color: #f0a2a2; font-size: 0.84rem; }
+.steps { display: grid; gap: 0; margin: 0.5rem 0; padding: 0; list-style: none; counter-reset: field-step; border-top: 1px solid var(--rule); }
+.steps li { display: grid; grid-template-columns: minmax(145px, 0.65fr) minmax(0, 1.35fr); gap: 1.5rem; padding: 1.05rem 0; border-bottom: 1px solid var(--rule); counter-increment: field-step; }
+.steps li b::before { content: "0" counter(field-step) " / "; margin-right: 0.45rem; color: var(--red); font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.65rem; }
+.steps li b { color: var(--ink); font-size: 0.9rem; }
+.steps li span { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+.sec code { padding: 0.1em 0.35em; color: var(--ink); background: var(--wash); font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.84em; }
+.feature-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.feature-pair .fig { min-width: 0; }
+.catalogue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--rule); background: var(--rule); }
+.catalogue > div { padding: 1.2rem; background: var(--paper); }
+.catalogue b { color: var(--red); font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.67rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.catalogue p { margin-top: 0.6rem !important; color: var(--body); font-size: 0.88rem !important; line-height: 1.6 !important; }
+.warning { padding: 1.4rem 1.5rem; border-left: 3px solid #b77f34; background: #f3eee4; }
+.warning b { display: block; margin-bottom: 0.45rem; color: #684a1b; font-size: 0.95rem; }
+.sec .warning p { color: #594a34; font-size: 0.9rem !important; line-height: 1.65 !important; }
+.source-note { padding-top: 0.8rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.78rem !important; line-height: 1.7 !important; }
+.source-note a { text-decoration: underline; text-decoration-color: #aaa; text-underline-offset: 3px; }
 .end-card { display: grid; gap: 1.2rem; margin-top: 1rem; padding: clamp(1.5rem, 4vw, 3rem); color: white; background: #09090b; }
 .end-card .mono { margin: 0; color: #df9696; }
 .end-card h2 { color: white; }
@@ -124,6 +141,8 @@ img { display: block; max-width: 100%; }
   .cover figcaption { display: grid; gap: 0.5rem; }
   .confidence > div { grid-template-columns: 10px 1fr; }
   .confidence p { grid-column: 2; }
+  .steps li { grid-template-columns: 1fr; gap: 0.4rem; }
+  .feature-pair, .catalogue { grid-template-columns: 1fr; }
   .footer { align-items: flex-start; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
