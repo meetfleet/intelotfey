@@ -259,6 +259,7 @@ function ToolCard({
   markClass?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
 
   const playPreview = () => {
     videoRef.current?.play().catch(() => undefined);
@@ -271,6 +272,11 @@ function ToolCard({
     element.style.setProperty("--media-y", "0%");
     element.dataset.active = "true";
     playPreview();
+  };
+
+  const closePreview = () => {
+    delete cardRef.current?.dataset.active;
+    videoRef.current?.pause();
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
@@ -300,6 +306,7 @@ function ToolCard({
   return (
     <div className="tool-project">
       <article
+        ref={cardRef}
         className="tool-card"
         tabIndex={0}
         aria-label={`${title} motion preview`}
@@ -334,6 +341,9 @@ function ToolCard({
           <span aria-hidden="true" />
           Motion preview
         </span>
+        <button className="tool-card__close" type="button" onClick={closePreview} aria-label="Exit full-screen preview">
+          <span aria-hidden="true">×</span>
+        </button>
         {storyUrl && (
           <a className="tool-card__story" href={storyUrl} aria-label={`Read the ${title} project story`}>
             Read the project story <span aria-hidden="true">↗</span>
@@ -573,8 +583,8 @@ function App() {
       </section>
 
       <section className="section tools-section" id="tools-section">
-        <SectionTitle title="Skill Tools Peak" />
-        <div className="tool-grid" data-parallax="10">
+        <SectionTitle title="Skill Tools Peak" subtitle="Purpose-built tools for penetration testing, intelligence gathering, and hands-on cybersecurity research." />
+        <div className="tool-grid">
           <ToolCard
             title="Neverest"
             photo="b6231.png"
