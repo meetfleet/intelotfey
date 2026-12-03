@@ -279,6 +279,13 @@
     transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
     visibility 0s linear 380ms;
 }
+.certification__preview {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 
 .certification--has-preview:hover .certification__preview,
 .certification--has-preview:focus-visible .certification__preview,
@@ -369,6 +376,39 @@
   font-weight: 600;
   line-height: 1.25;
 }
+
+.certificate-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(46rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 1.1rem;
+  color: #111114;
+  background: #f7f7f5;
+  box-shadow: 0 2rem 6rem rgb(0 0 0 / 25%);
+  opacity: 0;
+  transform: translate(-50%, -47%) scale(0.98);
+  transition: opacity 220ms ease, transform 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+.certificate-modal[open] { display: block; }
+.certificate-modal.is-open { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.certificate-modal::backdrop { background: rgb(9 9 11 / 0%); backdrop-filter: blur(0); -webkit-backdrop-filter: blur(0); transition: background 240ms ease, backdrop-filter 240ms ease; }
+.certificate-modal.is-open::backdrop { background: rgb(9 9 11 / 48%); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); }
+.certificate-modal__panel { display: grid; max-height: calc(100dvh - 2rem); grid-template-rows: auto minmax(0, 1fr); }
+.certificate-modal__header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.25rem; border-bottom: 1px solid #dededb; }
+.certificate-modal__header p { margin: 0 0 0.4rem; color: #777780; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.certificate-modal__header h2 { margin: 0; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 500; }
+.certificate-modal__close { display: grid; width: 2.5rem; height: 2.5rem; flex: none; place-items: center; border: 1px solid #dededb; border-radius: 0.65rem; color: #17171b; background: white; font-size: 1.5rem; line-height: 1; cursor: pointer; transition: transform 180ms ease, background 180ms ease; }
+.certificate-modal__close:hover { transform: rotate(90deg); background: #ededeb; }
+.certificate-modal__close:focus-visible { outline: 2px solid #17171b; outline-offset: 3px; }
+.certificate-modal__paper { display: grid; min-height: 0; max-height: calc(100dvh - 6.5rem); padding: 1rem; place-items: center; overflow: auto; }
+.certificate-modal__paper img { display: block; max-width: 100%; max-height: calc(100dvh - 8.5rem); object-fit: contain; background: white; box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 12%); }
 
 .certification__action {
   color: rgb(255 255 255 / 62%);
@@ -833,8 +873,6 @@
 .contact-dialog__eyebrow { color: #9898a1; }
 .contact-dialog__links { position: relative; z-index: 1; display: grid; gap: 1rem; padding-top: 1.3rem; border-top: 1px solid rgb(255 255 255 / 18%); font-size: 0.9rem; }
 .contact-dialog__links a:hover { color: #d9a2a2; }
-.contact-dialog__orbit { position: absolute; right: -0.12em; bottom: 12%; color: rgb(168 47 47 / 35%); font-size: clamp(15rem, 30vw, 32rem); line-height: 0.7; animation: contact-orbit 14s linear infinite; }
-@keyframes contact-orbit { to { transform: rotate(360deg); } }
 .contact-dialog__main { display: flex; align-items: center; overflow-y: auto; padding: clamp(2rem, 5vw, 5rem); }
 .contact-form, .contact-dialog__success { display: grid; width: 100%; max-width: 42rem; gap: 1.8rem; }
 .contact-form label { display: grid; gap: 0.6rem; color: #77777f; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -863,7 +901,6 @@
   .contact-dialog__side h2 { max-width: 12ch; font-size: 2.5rem; }
   .contact-dialog__side > p:not(.contact-dialog__eyebrow) { max-width: 30em; }
   .contact-dialog__links { grid-template-columns: 1fr 1fr; gap: 0.6rem; font-size: 0.75rem; }
-  .contact-dialog__orbit { right: -0.1em; bottom: 5%; font-size: 12rem; }
   .contact-dialog__main { padding: 2rem 1.5rem; }
   .channels { grid-template-columns: 1fr; }
   .channels li + li, .channels li:nth-child(3) { border-inline-start: 0; border-top: 1px solid #d9d9d5; }
@@ -874,7 +911,7 @@
   html { scroll-behavior: auto; }
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   .contact-dialog, .contact-dialog::backdrop { transition-duration: 1ms; }
-  .contact-dialog__orbit { animation: none; }
+  .certificate-modal, .certificate-modal::backdrop { transition-duration: 1ms; }
 }
 
 @media (max-width: 800px) {

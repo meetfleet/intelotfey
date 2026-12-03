@@ -129,43 +129,84 @@ function SectionTitle({
 }
 
 function CertificationCard({ name, image, kind, credential }: Certification) {
-  const positionPreview = (element: HTMLElement) => {
-    if (!credential) return;
+  const certificateDialog = useRef<HTMLDialogElement>(null);
+  const certificateTrigger = useRef<HTMLButtonElement>(null);
 
-    const bounds = element.getBoundingClientRect();
-    const previewWidth = Math.min(288, window.innerWidth - 32);
-    const previewHeight = 264;
-    const left = Math.min(
-      window.innerWidth - previewWidth - 16,
-      Math.max(16, bounds.left + bounds.width / 2 - previewWidth / 2),
-    );
-    const top =
-      bounds.top > previewHeight + 24 ? bounds.top - previewHeight - 16 : bounds.bottom + 16;
+  const openCertificate = (trigger: HTMLButtonElement) => {
+    const dialog = certificateDialog.current;
+    if (!dialog) return;
+    certificateTrigger.current = trigger;
+    dialog.showModal();
+    requestAnimationFrame(() => dialog.classList.add("is-open"));
+  };
 
-    element.style.setProperty("--certificate-preview-left", `${left}px`);
-    element.style.setProperty("--certificate-preview-top", `${top}px`);
+  const closeCertificate = () => {
+    const dialog = certificateDialog.current;
+    if (!dialog) return;
+    dialog.classList.remove("is-open");
+    window.setTimeout(() => {
+      if (dialog.open) dialog.close();
+      certificateTrigger.current?.focus();
+    }, 280);
   };
 
   const preview = credential ? (
-    <a
-      className="certification__preview"
-      href={publicFile(`certificates/${credential.slug}.pdf`)}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`Open ${name} certificate PDF`}
-    >
-      <span className="certification__paper">
-        <img
-          src={publicFile(`certificate-previews/${credential.slug}.jpg`)}
-          alt={`Preview of the ${name} certificate`}
-        />
-      </span>
-      <span className="certification__glass">
-        <span className="certification__eyebrow">Verified certification</span>
-        <strong>{credential.title}</strong>
-        <span className="certification__action">View PDF</span>
-      </span>
-    </a>
+    <>
+      <button
+        ref={certificateTrigger}
+        className="certification__preview"
+        type="button"
+        onClick={(event) => openCertificate(event.currentTarget)}
+        aria-label={`View ${name} certificate`}
+      >
+        <span className="certification__paper">
+          <img
+            src={publicFile(`certificate-previews/${credential.slug}.jpg`)}
+            alt={`Preview of the ${name} certificate`}
+          />
+        </span>
+        <span className="certification__glass">
+          <span className="certification__eyebrow">Verified certification</span>
+          <strong>{credential.title}</strong>
+          <span className="certification__action">View certificate</span>
+        </span>
+      </button>
+      <dialog
+        className="certificate-modal"
+        ref={certificateDialog}
+        aria-labelledby={`certificate-title-${credential.slug}`}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeCertificate();
+        }}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeCertificate();
+        }}
+      >
+        <div className="certificate-modal__panel">
+          <header className="certificate-modal__header">
+            <div>
+              <p>Verified certification</p>
+              <h2 id={`certificate-title-${credential.slug}`}>{credential.title}</h2>
+            </div>
+            <button
+              className="certificate-modal__close"
+              type="button"
+              onClick={closeCertificate}
+              aria-label="Close certificate preview"
+            >
+              ×
+            </button>
+          </header>
+          <div className="certificate-modal__paper">
+            <img
+              src={publicFile(`certificate-previews/${credential.slug}.jpg`)}
+              alt={`${credential.title} certificate`}
+            />
+          </div>
+        </div>
+      </dialog>
+    </>
   ) : null;
 
   if (kind === "badge") {
@@ -174,8 +215,6 @@ function CertificationCard({ name, image, kind, credential }: Certification) {
         className="certification certification--has-preview"
         aria-label={name}
         tabIndex={0}
-        onPointerEnter={(event) => positionPreview(event.currentTarget)}
-        onFocus={(event) => positionPreview(event.currentTarget)}
       >
         <img src={asset(image)} alt={`${name} certification badge`} />
         {preview}
@@ -189,8 +228,6 @@ function CertificationCard({ name, image, kind, credential }: Certification) {
         credential ? "certification--has-preview" : ""
       }`}
       tabIndex={credential ? 0 : undefined}
-      onPointerEnter={(event) => positionPreview(event.currentTarget)}
-      onFocus={(event) => positionPreview(event.currentTarget)}
     >
       <img
         className={`certification__image certification__image--${kind}`}
@@ -463,10 +500,10 @@ function App() {
           data-parallax="6"
         />
         <nav className="hero__socials" aria-label="Social links" data-parallax="5">
-          <a href="#" aria-label="X profile">
+          <a href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer" aria-label="Moroccan government profile">
             <img src={asset("9d28b.png")} alt="" />
           </a>
-          <a href="#" aria-label="LinkedIn profile">
+          <a href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
             <img src={asset("69152.svg")} alt="" />
           </a>
         </nav>
@@ -588,10 +625,10 @@ function App() {
         </div>
       </div>
       <ul className="channels">
-        <li data-reveal><a className="channel" href="https://www.linkedin.com/in/intelpoly/" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">in</span><span className="channel__text"><span className="channel__name">LinkedIn</span><span className="channel__hint">/in/intelpoly</span></span><span className="channel__arrow">↗</span></a></li>
+        <li data-reveal><a className="channel" href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">in</span><span className="channel__text"><span className="channel__name">LinkedIn</span><span className="channel__hint">/in/intelotfey</span></span><span className="channel__arrow">↗</span></a></li>
         <li data-reveal><a className="channel" href="mailto:hamzades7@gmail.com"><span className="channel__icon" aria-hidden="true">@</span><span className="channel__text"><span className="channel__name">Email</span><span className="channel__hint">hamzades7@gmail.com</span></span><span className="channel__arrow">↗</span></a></li>
-        <li data-reveal><a className="channel" href="tel:+212633533135"><span className="channel__icon" aria-hidden="true">✆</span><span className="channel__text"><span className="channel__name">Phone</span><span className="channel__hint">+212 6 33 53 31 35</span></span><span className="channel__arrow">↗</span></a></li>
-        <li data-reveal><a className="channel" href="https://independent.academia.edu/MeetfleetResearchDivision" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">✳</span><span className="channel__text"><span className="channel__name">Academia</span><span className="channel__hint">Papers & research</span></span><span className="channel__arrow">↗</span></a></li>
+        <li data-reveal><a className="channel" href="tel:+212628090072"><span className="channel__icon" aria-hidden="true">✆</span><span className="channel__text"><span className="channel__name">Phone</span><span className="channel__hint">+212 628 090 072</span></span><span className="channel__arrow">↗</span></a></li>
+        <li data-reveal><a className="channel" href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">↗</span><span className="channel__text"><span className="channel__name">Moroccan Government</span><span className="channel__hint">cg.gov.ma</span></span><span className="channel__arrow">↗</span></a></li>
       </ul>
       <div className="contact__bottom"><p>✳ &nbsp;Independent creator <span className="contact__copy">© 2026 intelotfi</span></p><p className="contact__motto">Security. Systems. Research.</p><a href="#hero-title">Back to top ↑</a></div>
       <p className="contact__mark" aria-hidden="true">intelotfi<span /></p>
@@ -599,7 +636,7 @@ function App() {
     <dialog className="contact-dialog" ref={contactDialog} onClick={(event) => { if (event.target === event.currentTarget) closeContact(); }} onCancel={(event) => { event.preventDefault(); closeContact(); }} aria-labelledby="dialog-title">
       <div className="contact-dialog__shell">
         <button className="contact-dialog__close" type="button" onClick={closeContact} aria-label="Close contact form">×</button>
-        <aside className="contact-dialog__side"><p className="contact-dialog__eyebrow">Start a conversation</p><h2 id="dialog-title">Have a question worth building around?</h2><p>Write to me directly. Every message is read by a person.</p><div className="contact-dialog__links"><a href="mailto:hamzades7@gmail.com">hamzades7@gmail.com</a><a href="https://www.linkedin.com/in/intelpoly/" target="_blank" rel="noreferrer">LinkedIn /in/intelpoly</a><a href="tel:+212633533135">+212 633 533 135</a></div><span className="contact-dialog__orbit" aria-hidden="true">✳</span></aside>
+        <aside className="contact-dialog__side"><p className="contact-dialog__eyebrow">Start a conversation</p><h2 id="dialog-title">Have a question worth building around?</h2><p>Write to me directly. Every message is read by a person.</p><div className="contact-dialog__links"><a href="mailto:hamzades7@gmail.com">hamzades7@gmail.com</a><a href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer">LinkedIn /in/intelotfey</a><a href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer">Moroccan Government</a><a href="tel:+212628090072">+212 628 090 072</a></div></aside>
         <div className="contact-dialog__main">{contactSent ? <div className="contact-dialog__success"><p className="contact-dialog__eyebrow">Message prepared</p><h3>Thank you.</h3><p>Your email app should open with your message ready to send.</p><button className="contact-dialog__submit" type="button" onClick={closeContact}>Back to the site <span>↗</span></button></div> : <form className="contact-form" onSubmit={submitContact}><label>Your name<input name="name" autoComplete="name" required maxLength={80} /></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength={120} /></label><label className="contact-form__message">Message<textarea name="message" rows={5} required maxLength={2000} placeholder="A few lines about what you have in mind." /></label><div className="contact-form__foot"><button className="contact-dialog__submit" type="submit">Send message <span>→</span></button><p>Straight to my inbox. No newsletter, no lists.</p></div></form>}</div>
       </div>
     </dialog>
