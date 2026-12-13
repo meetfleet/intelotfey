@@ -100,13 +100,89 @@ const degrees = [
   },
 ];
 
-const cves = [
-  "CVE-2022-41258",
-  "CVE-2022-41208",
-  "CVE-2022-41260",
-  "CVE-2023-40777",
-  "CVE-2023-40778",
+type Disclosure = {
+  id: string;
+  year: string;
+  vendor: string;
+  product?: string;
+  cwe?: string;
+  classification?: string;
+  published?: string;
+  severity: "Medium" | "Reserved";
+  score?: number;
+  summary: string;
+  advisories?: { label: string; url: string }[];
+};
+
+const disclosures: Disclosure[] = [
+  {
+    id: "CVE-2022-41258",
+    year: "2022",
+    vendor: "SAP SE",
+    product: "Financial Consolidation 1010",
+    cwe: "CWE-79",
+    classification: "Cross-site scripting",
+    published: "08 Nov 2022",
+    severity: "Medium",
+    score: 6.5,
+    summary:
+      "Insufficient input validation in the Web Administration Console lets an authenticated attacker inject script through a common query, exposing or altering application data.",
+    advisories: [
+      { label: "SAP security note", url: "https://launchpad.support.sap.com/#/notes/3260708" },
+    ],
+  },
+  {
+    id: "CVE-2022-41208",
+    year: "2022",
+    vendor: "SAP SE",
+    product: "Financial Consolidation 1010",
+    cwe: "CWE-79",
+    classification: "Cross-site scripting",
+    published: "08 Nov 2022",
+    severity: "Medium",
+    score: 5.4,
+    summary:
+      "An authenticated user can alter the current user session through insufficient input validation, leading to limited exposure or modification of application data.",
+    advisories: [
+      { label: "SAP security note", url: "https://launchpad.support.sap.com/#/notes/3260708" },
+    ],
+  },
+  {
+    id: "CVE-2022-41260",
+    year: "2022",
+    vendor: "SAP SE",
+    product: "Financial Consolidation 1010",
+    cwe: "CWE-79",
+    classification: "Cross-site scripting",
+    published: "08 Nov 2022",
+    severity: "Medium",
+    score: 6.1,
+    summary:
+      "User-controlled input is not sufficiently encoded, allowing an unauthenticated attacker to inject a web script via a GET request into the administration interface.",
+    advisories: [
+      { label: "SAP security note", url: "https://launchpad.support.sap.com/#/notes/3260708" },
+    ],
+  },
+  {
+    id: "CVE-2023-40777",
+    year: "2023",
+    vendor: "Embargoed",
+    severity: "Reserved",
+    summary:
+      "CVE identifier reserved ahead of coordinated disclosure. Technical detail and advisories publish once the vendor remediation window closes.",
+  },
+  {
+    id: "CVE-2023-40778",
+    year: "2023",
+    vendor: "Embargoed",
+    severity: "Reserved",
+    summary:
+      "CVE identifier reserved ahead of coordinated disclosure. Technical detail and advisories publish once the vendor remediation window closes.",
+  },
 ];
+
+const nvdRecord = (id: string) => `https://nvd.nist.gov/vuln/detail/${id}`;
+const cveRecord = (id: string) => `https://www.cve.org/CVERecord?id=${id}`;
 
 function SectionTitle({
   title,
@@ -283,6 +359,115 @@ function CertificationCard({ name, image, kind, credential }: Certification) {
       />
       {preview}
     </figure>
+  );
+}
+
+function DisclosureRecord({ record, index }: { record: Disclosure; index: number }) {
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<number | undefined>(undefined);
+
+  const copyId = async () => {
+    try {
+      await navigator.clipboard.writeText(record.id);
+      setCopied(true);
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <article
+      className="disclosure"
+      data-status={record.severity === "Reserved" ? "reserved" : "disclosed"}
+    >
+      <div className="disclosure__identity">
+        <span className="disclosure__index">{String(index + 1).padStart(2, "0")}</span>
+        <a
+          className="disclosure__id"
+          href={nvdRecord(record.id)}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {record.id}
+        </a>
+        <p className="disclosure__target">
+          {record.vendor}
+          {record.product && <span> · {record.product}</span>}
+        </p>
+      </div>
+
+      <div className="disclosure__detail">
+        <div className="disclosure__status">
+          <span className="disclosure__badge">{record.severity}</span>
+          {typeof record.score === "number" && (
+            <span className="disclosure__score">
+              <span>CVSS</span> {record.score.toFixed(1)}
+            </span>
+          )}
+        </div>
+
+        <p className="disclosure__summary">{record.summary}</p>
+
+        {(record.cwe || record.published) && (
+          <dl className="disclosure__facts">
+            {record.cwe && (
+              <div>
+                <dt>Weakness</dt>
+                <dd>
+                  {record.cwe}
+                  {record.classification && ` · ${record.classification}`}
+                </dd>
+              </div>
+            )}
+            {record.published && (
+              <div>
+                <dt>Published</dt>
+                <dd>{record.published}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+
+        <div className="disclosure__actions">
+          <a
+            className="disclosure-action"
+            href={nvdRecord(record.id)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            NVD record <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            className="disclosure-action"
+            href={cveRecord(record.id)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            CVE.org <span aria-hidden="true">↗</span>
+          </a>
+          {record.advisories?.map((advisory) => (
+            <a
+              key={advisory.url}
+              className="disclosure-action"
+              href={advisory.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {advisory.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+          <button
+            className="disclosure-action disclosure-action--copy"
+            type="button"
+            onClick={copyId}
+          >
+            {copied ? "Copied" : "Copy ID"}
+          </button>
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -619,12 +804,20 @@ function App() {
       </section>
 
       <section className="section recognition-section">
-        <SectionTitle title="Recognition Worldwide" subtitle="Discovered CVEs" />
-        <div className="cve-strip" aria-label="Discovered CVEs" data-parallax="8">
-          {cves.map((cve) => (
-            <a key={cve} href="#" aria-label={`Read about ${cve}`}>
-              {cve}
-            </a>
+        <div className="section__intro">
+          <SectionTitle
+            title="Recognition Worldwide"
+            subtitle="Responsible disclosure · Discovered CVEs"
+          />
+          <p className="section__description" data-parallax="5">
+            Vulnerabilities found, verified, and reported through coordinated disclosure. Each
+            record traces a finding from first analysis to vendor remediation, documented so
+            defenders can verify, prioritise, and patch with confidence.
+          </p>
+        </div>
+        <div className="disclosure-list" data-reveal>
+          {disclosures.map((disclosure, index) => (
+            <DisclosureRecord key={disclosure.id} record={disclosure} index={index} />
           ))}
         </div>
       </section>
