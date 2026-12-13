@@ -847,7 +847,7 @@ function App() {
         <article className="neverest-feature" data-reveal>
           <div className="neverest-feature__copy">
             <p className="neverest-feature__eyebrow">A field guide · 18 min read</p>
-            <h2>A spy-satellite simulator.<br /><span>Except the data is real.</span></h2>
+            <h2>A mission control simulator.<br /><span>Except the data is real.</span></h2>
             <p>One living globe. Flights, satellites, storms, public cameras, radio, and the questions that connect them. Take a closer look at Neverest and the signals hiding in plain sight.</p>
             <a className="neverest-feature__link" href={`${import.meta.env.BASE_URL}blog/neverest/index.html`}>Explore the story <span aria-hidden="true">↗</span></a>
           </div>
