@@ -727,7 +727,7 @@ function App() {
     const form = new FormData(event.currentTarget);
     const subject = `Website message from ${form.get("name")}`;
     const body = `Name: ${form.get("name")}\nEmail: ${form.get("email")}\n\n${form.get("message")}`;
-    window.location.href = `mailto:hamzades7@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:intelotfey@atomicmail.io?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setContactSent(true);
   };
 
@@ -890,7 +890,7 @@ function App() {
       </div>
       <ul className="channels">
         <li data-reveal><a className="channel" href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">in</span><span className="channel__text"><span className="channel__name">LinkedIn</span><span className="channel__hint">/in/intelotfey</span></span><span className="channel__arrow">↗</span></a></li>
-        <li data-reveal><a className="channel" href="mailto:hamzades7@gmail.com"><span className="channel__icon" aria-hidden="true">@</span><span className="channel__text"><span className="channel__name">Email</span><span className="channel__hint">hamzades7@gmail.com</span></span><span className="channel__arrow">↗</span></a></li>
+        <li data-reveal><a className="channel" href="mailto:intelotfey@atomicmail.io"><span className="channel__icon" aria-hidden="true">@</span><span className="channel__text"><span className="channel__name">Email</span><span className="channel__hint">intelotfey@atomicmail.io</span></span><span className="channel__arrow">↗</span></a></li>
         <li data-reveal><a className="channel" href="tel:+212628090072"><span className="channel__icon" aria-hidden="true">✆</span><span className="channel__text"><span className="channel__name">Phone</span><span className="channel__hint">+212 628 090 072</span></span><span className="channel__arrow">↗</span></a></li>
         <li data-reveal><a className="channel" href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">↗</span><span className="channel__text"><span className="channel__name">Moroccan Government</span><span className="channel__hint">cg.gov.ma</span></span><span className="channel__arrow">↗</span></a></li>
       </ul>
@@ -900,7 +900,7 @@ function App() {
     <dialog className="contact-dialog" ref={contactDialog} onClick={(event) => { if (event.target === event.currentTarget) closeContact(); }} onCancel={(event) => { event.preventDefault(); closeContact(); }} aria-labelledby="dialog-title">
       <div className="contact-dialog__shell">
         <button className="contact-dialog__close" type="button" onClick={closeContact} aria-label="Close contact form">×</button>
-        <aside className="contact-dialog__side"><p className="contact-dialog__eyebrow">Start a conversation</p><h2 id="dialog-title">Have a question worth building around?</h2><p>Write to me directly. Every message is read by a person.</p><div className="contact-dialog__links"><a href="mailto:hamzades7@gmail.com">hamzades7@gmail.com</a><a href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer">LinkedIn /in/intelotfey</a><a href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer">Moroccan Government</a><a href="tel:+212628090072">+212 628 090 072</a></div></aside>
+        <aside className="contact-dialog__side"><p className="contact-dialog__eyebrow">Start a conversation</p><h2 id="dialog-title">Have a question worth building around?</h2><p>Write to me directly. Every message is read by a person.</p><div className="contact-dialog__links"><a href="mailto:intelotfey@atomicmail.io">intelotfey@atomicmail.io</a><a href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer">LinkedIn /in/intelotfey</a><a href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer">Moroccan Government</a><a href="tel:+212628090072">+212 628 090 072</a></div></aside>
         <div className="contact-dialog__main">{contactSent ? <div className="contact-dialog__success"><p className="contact-dialog__eyebrow">Message prepared</p><h3>Thank you.</h3><p>Your email app should open with your message ready to send.</p><button className="contact-dialog__submit" type="button" onClick={closeContact}>Back to the site <span>↗</span></button></div> : <form className="contact-form" onSubmit={submitContact}><label>Your name<input name="name" autoComplete="name" required maxLength={80} /></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength={120} /></label><label className="contact-form__message">Message<textarea name="message" rows={5} required maxLength={2000} placeholder="A few lines about what you have in mind." /></label><div className="contact-form__foot"><button className="contact-dialog__submit" type="submit">Send message <span>→</span></button><p>Straight to my inbox. No newsletter, no lists.</p></div></form>}</div>
       </div>
     </dialog>
