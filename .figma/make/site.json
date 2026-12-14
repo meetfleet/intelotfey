@@ -1,4 +1,7 @@
 {
-  "title": "Intelotfey | Hamza Lotfi",
-  "description": "The portfolio and research notes of Hamza Lotfi: security, systems, and open-source projects."
+  "title": "Intelotfey | Hamza Lotfi — Security, Systems & Research",
+  "description": "Cybersecurity researcher & systems engineer. Disclosed CVEs, offensive security credentials, and open-source tools including Neverest and Himalaya.",
+  "openGraph": {
+    "image": "https://intelotfey.com/og-image.png"
+  }
 }
