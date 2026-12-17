@@ -6,7 +6,9 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/intelotfey/";
 const PROFESSOR_PHONE_DISPLAY = "+212 628 090 072";
 const PROFESSOR_PHONE_HREF = "tel:+212628090072";
 const PROFESSOR_EMAIL = "bacchussnowman@proton.me";
+const FORMSUBMIT_ACTION = `https://formsubmit.co/${PROFESSOR_EMAIL}`;
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${PROFESSOR_EMAIL}`;
+const PENDING_SUBMISSION_KEY = "intelotfey_formulaire_pending";
 
 const CLASSES = ["TSI 1", "TSI 2", "MP – 2ᵉ année"] as const;
 const SUBJECTS = ["Informatique", "Sciences industrielles (SI)"] as const;
@@ -176,18 +178,33 @@ export default function FormulairePage() {
   const [submittedAttempt, setSubmittedAttempt] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSlowRequest, setIsSlowRequest] = useState(false);
   const [submitError, setSubmitError] = useState<{
     message: string;
     needsActivation?: boolean;
   } | null>(null);
   const [announcement, setAnnouncement] = useState("");
-  const [submittedData, setSubmittedData] = useState<SubmittedSummary | null>(null);
+  const [submittedData, setSubmittedData] = useState<SubmittedSummary | null>(() => {
+    if (typeof window === "undefined") return null;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("sent") !== "1") return null;
+    try {
+      const raw = window.sessionStorage.getItem(PENDING_SUBMISSION_KEY);
+      window.sessionStorage.removeItem(PENDING_SUBMISSION_KEY);
+      window.history.replaceState({}, "", window.location.pathname);
+      if (raw) return JSON.parse(raw) as SubmittedSummary;
+    } catch {
+      return null;
+    }
+    return null;
+  });
 
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
   const firstClassRef = useRef<HTMLInputElement>(null);
   const firstSubjectRef = useRef<HTMLInputElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
+  const nativeFormRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     if (submittedData) {
@@ -254,11 +271,27 @@ export default function FormulairePage() {
     const chosenClass = studentClass as ClassOption;
 
     setIsSubmitting(true);
+    setIsSlowRequest(false);
     setSubmitError(null);
     setAnnouncement("Envoi de votre demande en cours…");
 
+    const summary: SubmittedSummary = {
+      name: trimmedName,
+      phone: trimmedPhone,
+      studentClass: chosenClass,
+      subjects: [...selectedSubjects],
+      chapters: trimmedChapters,
+    };
+
+    try {
+      window.sessionStorage.setItem(PENDING_SUBMISSION_KEY, JSON.stringify(summary));
+    } catch {
+      // Ignore storage failures in private browsing modes.
+    }
+
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+    const slowTimerId = window.setTimeout(() => setIsSlowRequest(true), 4500);
+    const timeoutId = window.setTimeout(() => controller.abort(), 40000);
 
     try {
       const response = await fetch(FORMSUBMIT_ENDPOINT, {
@@ -270,9 +303,9 @@ export default function FormulairePage() {
         signal: controller.signal,
         body: JSON.stringify({
           Nom: trimmedName,
-          Téléphone: trimmedPhone,
+          Telephone: trimmedPhone,
           Classe: chosenClass,
-          Matières: selectedSubjects.join(", "),
+          Matieres: selectedSubjects.join(", "),
           Chapitres: trimmedChapters || "Non précisés",
           _subject: `Demande de soutien (${chosenClass}) — ${trimmedName}`,
           _template: "table",
@@ -294,31 +327,48 @@ export default function FormulairePage() {
         setSubmitError({
           needsActivation,
           message: needsActivation
-            ? "L’envoi automatique attend la première activation par e-mail du professeur. Vous pouvez envoyer votre demande directement par messagerie ou le contacter ci-dessous."
-            : "L’envoi automatique a rencontré un problème temporaire. Vous pouvez réessayer ou envoyer votre demande via votre messagerie.",
+            ? "L’envoi automatique attend la première activation FormSubmit par le professeur. Cliquez sur « Envoyer via FormSubmit » ci-dessous pour déclencher l’activation, ou utilisez votre messagerie."
+            : "Le service FormSubmit est temporairement indisponible (erreur serveur). Vous pouvez réessayer ou envoyer votre demande via votre messagerie.",
         });
         setAnnouncement("Erreur lors de l’envoi du formulaire.");
         return;
       }
 
-      setSubmittedData({
-        name: trimmedName,
-        phone: trimmedPhone,
-        studentClass: chosenClass,
-        subjects: [...selectedSubjects],
-        chapters: trimmedChapters,
-      });
+      try {
+        window.sessionStorage.removeItem(PENDING_SUBMISSION_KEY);
+      } catch {
+        // Ignore storage errors.
+      }
+      setSubmittedData(summary);
       setAnnouncement("Votre demande a bien été envoyée au professeur.");
     } catch {
       setSubmitError({
         message:
-          "Connexion impossible au service d’envoi (réseau ou bloqueur actif). Vous pouvez réessayer ou ouvrir votre messagerie directement.",
+          "Le service FormSubmit ne répond pas pour le moment (délai dépassé ou bloqueur actif). Vous pouvez réessayer ou envoyer votre demande via votre messagerie.",
       });
       setAnnouncement("Connexion impossible lors de l’envoi du formulaire.");
     } finally {
+      window.clearTimeout(slowTimerId);
       window.clearTimeout(timeoutId);
+      setIsSlowRequest(false);
       setIsSubmitting(false);
     }
+  };
+
+  const handleNativeFormSubmit = () => {
+    const summary: SubmittedSummary = {
+      name: name.trim(),
+      phone: phone.trim(),
+      studentClass: studentClass as ClassOption,
+      subjects: [...selectedSubjects],
+      chapters: chapters.trim(),
+    };
+    try {
+      window.sessionStorage.setItem(PENDING_SUBMISSION_KEY, JSON.stringify(summary));
+    } catch {
+      // Ignore storage errors.
+    }
+    nativeFormRef.current?.submit();
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -681,13 +731,16 @@ export default function FormulairePage() {
                     <div className="flex flex-col">
                       <label
                         htmlFor="student-name"
-                        className="mb-1.5 text-[15px] font-medium text-[#15233a]"
+                        className="mb-1 text-[15px] font-medium text-[#15233a]"
                       >
                         Nom complet{" "}
                         <span aria-hidden="true" className="text-[#254f93]">
                           *
                         </span>
                       </label>
+                      <span id="student-name-hint" className="mb-1.5 text-xs text-[#586982]">
+                        Votre prénom et nom
+                      </span>
                       <input
                         ref={nameRef}
                         id="student-name"
@@ -701,7 +754,11 @@ export default function FormulairePage() {
                         required
                         value={name}
                         aria-invalid={visibleErrors.name ? "true" : "false"}
-                        aria-describedby={visibleErrors.name ? "student-name-error" : undefined}
+                        aria-describedby={
+                          visibleErrors.name
+                            ? "student-name-hint student-name-error"
+                            : "student-name-hint"
+                        }
                         data-invalid={visibleErrors.name ? "true" : undefined}
                         data-valid={
                           (blurred.name || submittedAttempt) && !allErrors.name ? "true" : undefined
@@ -950,6 +1007,13 @@ export default function FormulairePage() {
                       >
                         Réessayer
                       </button>
+                      <button
+                        type="button"
+                        onClick={handleNativeFormSubmit}
+                        className={`inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg border border-[#fca5a5] bg-white px-3.5 text-xs font-semibold text-[#991b1b] transition-colors hover:bg-[#fef2f2] ${FOCUS_RING}`}
+                      >
+                        Envoyer via FormSubmit ↗
+                      </button>
                       <a
                         href={fallbackMailto}
                         className={`inline-flex min-h-10 items-center justify-center rounded-lg border border-[#fca5a5] bg-white px-3.5 text-xs font-semibold text-[#991b1b] transition-colors hover:bg-[#fef2f2] ${FOCUS_RING}`}
@@ -977,7 +1041,9 @@ export default function FormulairePage() {
                         aria-hidden="true"
                         className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
                       />
-                      <span>Envoi en cours…</span>
+                      <span>
+                        {isSlowRequest ? "Serveur lent, merci de patienter…" : "Envoi en cours…"}
+                      </span>
                     </>
                   ) : (
                     <>
@@ -992,6 +1058,36 @@ export default function FormulairePage() {
                 <p className="mt-2.5 text-center text-xs text-[#586982]">
                   Votre demande est transmise directement au professeur Hamza Lotfi.
                 </p>
+              </form>
+
+              <form
+                ref={nativeFormRef}
+                action={FORMSUBMIT_ACTION}
+                method="POST"
+                className="hidden"
+                aria-hidden="true"
+              >
+                <input type="hidden" name="Nom" value={name.trim()} />
+                <input type="hidden" name="Telephone" value={phone.trim()} />
+                <input type="hidden" name="Classe" value={studentClass} />
+                <input type="hidden" name="Matieres" value={selectedSubjects.join(", ")} />
+                <input type="hidden" name="Chapitres" value={chapters.trim() || "Non précisés"} />
+                <input
+                  type="hidden"
+                  name="_subject"
+                  value={`Demande de soutien (${studentClass}) — ${name.trim()}`}
+                />
+                <input type="hidden" name="_template" value="table" />
+                <input
+                  type="hidden"
+                  name="_next"
+                  value={
+                    typeof window !== "undefined"
+                      ? `${window.location.origin}${window.location.pathname}?sent=1`
+                      : "https://intelotfey.com/formulaire/?sent=1"
+                  }
+                />
+                <input type="hidden" name="_honey" value={honeypot} />
               </form>
             </>
           )}
