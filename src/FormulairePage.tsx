@@ -159,9 +159,9 @@ function ErrorMessage({ id, message }: { id: string; message?: string }) {
 
 function SuccessAnimation() {
   return (
-    <div className="relative mx-auto flex size-20 items-center justify-center" aria-hidden="true">
+    <div className="relative mx-auto flex size-14 items-center justify-center" aria-hidden="true">
       <span className="success-halo absolute inset-0 rounded-full bg-[#16a34a]/20" />
-      <svg viewBox="0 0 80 80" fill="none" className="relative size-20">
+      <svg viewBox="0 0 80 80" fill="none" className="relative size-14">
         <circle cx="40" cy="40" r="36" fill="#ecfdf5" />
         <circle
           cx="40"
@@ -502,11 +502,11 @@ export default function FormulairePage() {
               {/* Top Confirmation Banner Card */}
               <section
                 aria-labelledby="success-title"
-                className="success-card rounded-2xl border border-[#d6dfea] bg-white p-6 text-center shadow-xs sm:p-8"
+                className="success-card rounded-2xl border border-[#d6dfea] bg-white p-4 text-center shadow-xs sm:p-5"
               >
                 <SuccessAnimation />
 
-                <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#ecfdf5] px-3 py-1 text-xs font-semibold tracking-[0.06em] text-[#15803d]">
+                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#ecfdf5] px-3 py-1 text-xs font-semibold tracking-[0.06em] text-[#15803d]">
                   DEMANDE ENVOYÉE
                 </p>
 
@@ -514,12 +514,12 @@ export default function FormulairePage() {
                   id="success-title"
                   ref={successHeadingRef}
                   tabIndex={-1}
-                  className="mt-3 text-2xl font-bold tracking-[-0.03em] text-[#15233a] outline-none sm:text-3xl"
+                  className="mt-2 text-xl font-bold tracking-[-0.03em] text-[#15233a] outline-none sm:text-2xl"
                 >
                   Merci, votre demande a bien été transmise
                 </h1>
 
-                <p className="mx-auto mt-2.5 max-w-[44ch] text-base leading-relaxed text-[#485a72]">
+                <p className="mx-auto mt-1.5 max-w-[54ch] text-sm leading-relaxed text-[#485a72]">
                   Votre demande d’heures de soutien a été envoyée au professeur{" "}
                   <strong className="font-semibold text-[#15233a]">Hamza Lotfi</strong>. Il vous
                   contactera prochainement.
@@ -528,56 +528,37 @@ export default function FormulairePage() {
 
               <section
                 aria-labelledby="tipe-support-title"
-                className="success-card rounded-2xl border border-[#bfd3ec] bg-[#f4f8ff] p-6 shadow-xs sm:p-7"
+                className="success-card rounded-2xl border border-[#bfd3ec] bg-white p-5 shadow-xs sm:p-7"
               >
-                <p className="text-xs font-semibold tracking-[0.08em] text-[#254f93]">
-                  ACCOMPAGNEMENT TIPE
-                </p>
-                <h2
-                  id="tipe-support-title"
-                  className="mt-2 text-xl font-bold tracking-[-0.025em] text-[#15233a] sm:text-2xl"
-                >
-                  Préparez votre TIPE avec le professeur
-                </h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-[#485a72] sm:text-base">
-                  Le TIPE (Travaux d’Initiative Personnelle Encadrés) est une épreuve orale
-                  spécifique aux classes préparatoires aux grandes écoles (CPGE). Le professeur
-                  vous accompagne pour concevoir et préparer votre projet avec une méthode
-                  efficace et des outils technologiques de pointe, afin d’avancer plus rapidement
-                  à chaque étape.
-                </p>
-              </section>
-
-              {/* Separate Elevated Direct Contact Card */}
-              <section
-                aria-labelledby="direct-contact-title"
-                className="success-card rounded-2xl border border-[#bfd3ec] bg-white p-6 shadow-xs sm:p-7"
-              >
-                <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <div className="flex flex-col items-center text-center">
                   <Artwork
                     src={assetUrl("assets/formulaire/professor.png")}
                     alt="Portrait de Hamza Lotfi"
-                    width={72}
-                    height={72}
-                    className="size-[72px] shrink-0 rounded-full object-cover ring-2 ring-[#eaf0fa]"
+                    width={80}
+                    height={80}
+                    className="size-20 shrink-0 rounded-full object-cover ring-2 ring-[#eaf0fa]"
                     fallback="HL"
                   />
-                  <div className="min-w-0 flex-1">
+                  <div className="mt-3 min-w-0">
+                    <p className="text-xs font-semibold tracking-[0.08em] text-[#254f93]">
+                      ACCOMPAGNEMENT TIPE
+                    </p>
                     <h2
-                      id="direct-contact-title"
+                      id="tipe-support-title"
                       className="text-xl font-bold tracking-[-0.025em] text-[#15233a] sm:text-2xl"
                     >
-                      Contacter directement le professeur
+                      Préparez votre TIPE avec le professeur
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-[#485a72] sm:text-base">
-                      Pour une urgence ou une précision directe, joignez le professeur{" "}
-                      <strong className="font-semibold text-[#15233a]">Hamza Lotfi</strong> par
-                      téléphone ou par e-mail :
+                    <p className="mx-auto mt-1.5 max-w-[60ch] text-sm leading-relaxed text-[#485a72] sm:text-base">
+                      Hamza Lotfi vous accompagne pour concevoir et préparer votre TIPE, l’épreuve
+                      orale des CPGE, avec une méthode efficace et des outils technologiques de
+                      pointe.
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <p className="mt-4 text-sm font-semibold text-[#15233a]">Contact direct</p>
+                <div className="mt-2 grid gap-3 sm:grid-cols-2">
                   <div className="flex min-h-16 items-center justify-between gap-2 rounded-xl border border-[#d6dfea] bg-[#f8fafc] p-2.5 transition-colors hover:border-[#254f93]">
                     <a
                       href={PROFESSOR_PHONE_HREF}
