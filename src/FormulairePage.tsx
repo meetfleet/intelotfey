@@ -510,6 +510,28 @@ export default function FormulairePage() {
                 </p>
               </section>
 
+              <section
+                aria-labelledby="tipe-support-title"
+                className="success-card rounded-2xl border border-[#bfd3ec] bg-[#f4f8ff] p-6 shadow-xs sm:p-7"
+              >
+                <p className="text-xs font-semibold tracking-[0.08em] text-[#254f93]">
+                  ACCOMPAGNEMENT TIPE
+                </p>
+                <h2
+                  id="tipe-support-title"
+                  className="mt-2 text-xl font-bold tracking-[-0.025em] text-[#15233a] sm:text-2xl"
+                >
+                  Préparez votre TIPE avec le professeur
+                </h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-[#485a72] sm:text-base">
+                  Le TIPE (Travaux d’Initiative Personnelle Encadrés) est une épreuve orale
+                  spécifique aux classes préparatoires aux grandes écoles (CPGE). Le professeur
+                  vous accompagne pour concevoir et préparer votre projet avec une méthode
+                  efficace et des outils technologiques de pointe, afin d’avancer plus rapidement
+                  à chaque étape.
+                </p>
+              </section>
+
               {/* Separate Elevated Direct Contact Card */}
               <section
                 aria-labelledby="direct-contact-title"
