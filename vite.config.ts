@@ -20,6 +20,12 @@ export default defineConfig(({ mode }) => {
     build: {
       sourcemap: emitSourcemaps ? "inline" : false,
       minify: !emitSourcemaps,
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, "index.html"),
+          formulaire: path.resolve(__dirname, "formulaire/index.html"),
+        },
+      },
     },
     plugins: [
       react(),
@@ -110,7 +116,15 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     name: "figma-site-configuration",
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        if (!robotsTxt || req.url?.split("?")[0] !== "/robots.txt") return next();
+        const cleanUrl = req.url?.split("?")[0];
+        if (cleanUrl === "/formulaire") {
+          const query = req.url?.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
+          res.statusCode = 302;
+          res.setHeader("Location", `/formulaire/${query}`);
+          res.end();
+          return;
+        }
+        if (!robotsTxt || cleanUrl !== "/robots.txt") return next();
 
         res.setHeader("Content-Type", "text/plain; charset=utf-8");
         res.end(robotsTxt);
@@ -127,7 +141,10 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     },
     transformIndexHtml: {
       order: "pre",
-      handler(html) {
+      handler(html, ctx) {
+        if (ctx.path.includes("formulaire")) {
+          return html;
+        }
         let result = html;
         result = replaceHtmlCommentSlot(result, "figma:lang", language);
         result = replaceHtmlCommentSlot(result, "figma:title", escapeHtmlText(title));
