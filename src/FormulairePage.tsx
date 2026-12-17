@@ -5,14 +5,17 @@ const GOVERNMENT_URL = "https://www.cg.gov.ma/fr/node/12346";
 const LINKEDIN_URL = "https://www.linkedin.com/in/intelotfey/";
 const PROFESSOR_PHONE_DISPLAY = "+212 628 090 072";
 const PROFESSOR_PHONE_HREF = "tel:+212628090072";
+const PROFESSOR_WHATSAPP_HREF = "https://wa.me/212628090072";
 const PROFESSOR_EMAIL = "bacchussnowman@proton.me";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_ACCESS_KEY = "b2e0423a-c037-4ce3-adb1-fb1147a4cab6";
 
 const CLASSES = ["TSI 1", "TSI 2", "MP – 2ᵉ année"] as const;
+const HIGHER_CYCLES = ["Ingénieur", "Master", "PhD"] as const;
 const SUBJECTS = ["Informatique", "Sciences industrielles (SI)"] as const;
 
 type ClassOption = (typeof CLASSES)[number];
+type HigherCycleOption = (typeof HIGHER_CYCLES)[number];
 type SubjectOption = (typeof SUBJECTS)[number];
 
 type FieldErrors = {
@@ -25,7 +28,8 @@ type FieldErrors = {
 type SubmittedSummary = {
   name: string;
   phone: string;
-  studentClass: ClassOption;
+  studentClass: ClassOption | "";
+  higherCycle: HigherCycleOption | "";
   subjects: SubjectOption[];
   chapters: string;
 };
@@ -44,13 +48,15 @@ function buildMailtoHref(payload: {
   name: string;
   phone: string;
   studentClass: string;
+  higherCycle: string;
   subjects: string[];
   chapters: string;
 }): string {
   const body = [
     `Nom : ${payload.name}`,
     `Téléphone : ${payload.phone}`,
-    `Classe : ${payload.studentClass}`,
+    `Classe : ${payload.studentClass || "Non précisée"}`,
+    ...(payload.higherCycle ? [`Cycle / Parcours : ${payload.higherCycle}`] : []),
     `Matières : ${payload.subjects.join(", ")}`,
     `Chapitres à revoir : ${payload.chapters || "Non précisés"}`,
   ].join("\r\n");
@@ -164,10 +170,54 @@ function SuccessAnimation() {
   );
 }
 
+function WhatsAppIcon({ className = "size-8" }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="32"
+      height="32"
+      viewBox="0 0 512 512"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        fill="#b3b3b3"
+        d="m143.8 431.2l7.7 4.5c32.2 19.1 69.2 29.2 106.8 29.2h.1c115.7 0 209.8-94.1 209.9-209.8c0-56.1-21.8-108.8-61.4-148.4c-39.3-39.5-92.7-61.7-148.4-61.5c-115.8 0-209.9 94.1-210 209.8c-.1 39.5 11.1 78.2 32.1 111.7l5 7.9L64.4 452zM3.7 512l35.8-130.8C17.5 342.9 5.8 299.5 5.9 255C5.9 115.8 119.2 2.6 258.4 2.6c67.5 0 130.9 26.3 178.6 74s73.9 111.1 73.9 178.6c-.1 139.2-113.3 252.4-252.5 252.4h-.1c-42.3 0-83.8-10.6-120.7-30.7z"
+      />
+      <path
+        fill="#fff"
+        d="M1.1 509.4L37 378.6C14.8 340.2 3.2 296.7 3.3 252.4C3.3 113.2 116.6 0 255.8 0c67.5 0 130.9 26.3 178.6 74s73.9 111.1 73.9 178.6C508.2 391.8 394.9 505 255.8 505h-.1c-42.3 0-83.8-10.6-120.7-30.7z"
+      />
+      <linearGradient
+        id="whatsapp-grad"
+        x1="254.658"
+        x2="256.786"
+        y1="345.363"
+        y2="704.074"
+        gradientTransform="translate(0 -277.552)"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop offset="0" stopColor="#57d163" />
+        <stop offset="1" stopColor="#23b33a" />
+      </linearGradient>
+      <path
+        fill="url(#whatsapp-grad)"
+        d="M255.8 42.6c-115.8 0-209.9 94.1-210 209.8c0 39.5 11.2 78.2 32.2 111.7l5 7.9l-21.2 77.4l79.4-20.8l7.7 4.5c32.2 19.1 69.2 29.2 106.8 29.2h.1c115.7 0 209.8-94.1 209.9-209.8c.2-55.7-21.9-109.1-61.4-148.4c-39.3-39.4-92.8-61.6-148.5-61.5"
+      />
+      <path
+        fill="#fff"
+        fillRule="evenodd"
+        d="M192.7 146.9c-4.7-10.5-9.7-10.7-14.2-10.9l-12.1-.1c-4.2 0-11 1.6-16.8 7.9s-22.1 21.6-22.1 52.6s22.6 61 25.8 65.2s43.6 69.9 107.8 95.2c53.3 21 64.1 16.8 75.7 15.8c11.6-1.1 37.3-15.3 42.6-30s5.3-27.4 3.7-30s-5.8-4.2-12.1-7.4s-37.3-18.4-43.1-20.5s-10-3.2-14.2 3.2c-4.2 6.3-16.3 20.5-20 24.7s-7.4 4.7-13.7 1.6c-6.3-3.2-26.6-9.8-50.7-31.3c-18.8-16.7-31.4-37.4-35.1-43.7s-.4-9.7 2.8-12.9c2.8-2.8 6.3-7.4 9.5-11.1s4.2-6.3 6.3-10.5s1.1-7.9-.5-11.1c-1.8-3-14-34.2-19.6-46.7"
+      />
+    </svg>
+  );
+}
+
 export default function FormulairePage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [studentClass, setStudentClass] = useState<ClassOption | "">("");
+  const [higherCycle, setHigherCycle] = useState<HigherCycleOption | "">("");
   const [selectedSubjects, setSelectedSubjects] = useState<SubjectOption[]>([]);
   const [chapters, setChapters] = useState("");
   const [honeypot, setHoneypot] = useState("");
@@ -180,6 +230,11 @@ export default function FormulairePage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const [submittedData, setSubmittedData] = useState<SubmittedSummary | null>(null);
+  const [previewSuccess, setPreviewSuccess] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    const params = new URLSearchParams(window.location.search);
+    return params.get("merci") === "1" || params.get("success") === "1";
+  });
 
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
@@ -187,14 +242,18 @@ export default function FormulairePage() {
   const firstSubjectRef = useRef<HTMLInputElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
 
+  const showSuccessView = submittedData !== null || previewSuccess;
+
   useEffect(() => {
-    if (submittedData) {
+    if (showSuccessView) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       successHeadingRef.current?.focus();
     }
-  }, [submittedData]);
+  }, [showSuccessView]);
 
-  const computeErrors = (values = { name, phone, studentClass, selectedSubjects }): FieldErrors => {
+  const computeErrors = (
+    values = { name, phone, studentClass, higherCycle, selectedSubjects },
+  ): FieldErrors => {
     const errors: FieldErrors = {};
     if (values.name.trim().length < 2) {
       errors.name = "Veuillez indiquer votre nom complet (au moins 2 caractères).";
@@ -202,8 +261,8 @@ export default function FormulairePage() {
     if (!isValidPhone(values.phone)) {
       errors.phone = "Veuillez saisir un numéro de téléphone valide (ex. : 06 12 34 56 78).";
     }
-    if (!values.studentClass) {
-      errors.studentClass = "Veuillez sélectionner votre classe.";
+    if (!values.studentClass && !values.higherCycle) {
+      errors.studentClass = "Veuillez sélectionner votre classe ou votre parcours.";
     }
     if (values.selectedSubjects.length === 0) {
       errors.subjects = "Veuillez choisir au moins une matière.";
@@ -231,6 +290,7 @@ export default function FormulairePage() {
     setName("");
     setPhone("");
     setStudentClass("");
+    setHigherCycle("");
     setSelectedSubjects([]);
     setChapters("");
     setHoneypot("");
@@ -240,6 +300,10 @@ export default function FormulairePage() {
     setSubmitError(null);
     setAnnouncement("");
     setSubmittedData(null);
+    setPreviewSuccess(false);
+    if (typeof window !== "undefined" && window.location.search) {
+      window.history.replaceState({}, "", window.location.pathname);
+    }
     window.setTimeout(() => {
       nameRef.current?.focus();
     }, 40);
@@ -249,7 +313,9 @@ export default function FormulairePage() {
     const trimmedName = name.trim();
     const trimmedPhone = phone.trim();
     const trimmedChapters = chapters.trim();
-    const chosenClass = studentClass as ClassOption;
+    const chosenClass = studentClass;
+    const chosenCycle = higherCycle;
+    const levelLabel = [chosenClass, chosenCycle].filter(Boolean).join(" · ");
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -268,11 +334,12 @@ export default function FormulairePage() {
         signal: controller.signal,
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Demande de soutien (${chosenClass}) — ${trimmedName}`,
+          subject: `Demande de soutien (${levelLabel}) — ${trimmedName}`,
           from_name: "Intelotfey · Formulaire de soutien",
           Nom: trimmedName,
           Telephone: trimmedPhone,
-          Classe: chosenClass,
+          Classe: chosenClass || "Non précisée",
+          Parcours: chosenCycle || "Non précisé",
           Matieres: selectedSubjects.join(", "),
           Chapitres: trimmedChapters || "Non précisés",
           botcheck: honeypot.trim().length > 0,
@@ -296,6 +363,7 @@ export default function FormulairePage() {
         name: trimmedName,
         phone: trimmedPhone,
         studentClass: chosenClass,
+        higherCycle: chosenCycle,
         subjects: [...selectedSubjects],
         chapters: trimmedChapters,
       });
@@ -341,6 +409,7 @@ export default function FormulairePage() {
     name: name.trim(),
     phone: phone.trim(),
     studentClass,
+    higherCycle,
     subjects: selectedSubjects,
     chapters: chapters.trim(),
   });
@@ -411,16 +480,17 @@ export default function FormulairePage() {
         </nav>
 
         <main>
-          {submittedData ? (
+          {showSuccessView ? (
             /* Success View */
-            <section
-              aria-labelledby="success-title"
-              className="success-card rounded-2xl border border-[#d6dfea] bg-white p-6 shadow-xs sm:p-9"
-            >
-              <div className="text-center">
+            <div className="space-y-4">
+              {/* Top Confirmation Banner Card */}
+              <section
+                aria-labelledby="success-title"
+                className="success-card rounded-2xl border border-[#d6dfea] bg-white p-6 text-center shadow-xs sm:p-8"
+              >
                 <SuccessAnimation />
 
-                <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-[#ecfdf5] px-3 py-1 text-xs font-semibold tracking-[0.06em] text-[#15803d]">
+                <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#ecfdf5] px-3 py-1 text-xs font-semibold tracking-[0.06em] text-[#15803d]">
                   DEMANDE ENVOYÉE
                 </p>
 
@@ -438,135 +508,191 @@ export default function FormulairePage() {
                   <strong className="font-semibold text-[#15233a]">Hamza Lotfi</strong>. Il vous
                   contactera prochainement.
                 </p>
-              </div>
+              </section>
 
-              {/* Submitted summary */}
-              <dl className="mt-6 grid gap-2.5 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4 text-sm sm:grid-cols-2">
-                <div>
-                  <dt className="text-xs font-medium text-[#586982]">Élève</dt>
-                  <dd className="mt-0.5 font-semibold text-[#15233a]">{submittedData.name}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-[#586982]">Téléphone</dt>
-                  <dd className="mt-0.5 font-semibold text-[#15233a]">{submittedData.phone}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-[#586982]">Classe</dt>
-                  <dd className="mt-0.5 font-semibold text-[#15233a]">
-                    {submittedData.studentClass}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-[#586982]">Matières</dt>
-                  <dd className="mt-0.5 font-semibold text-[#15233a]">
-                    {submittedData.subjects.join(", ")}
-                  </dd>
-                </div>
-                {submittedData.chapters && (
-                  <div className="sm:col-span-2">
-                    <dt className="text-xs font-medium text-[#586982]">Chapitres à revoir</dt>
-                    <dd className="mt-0.5 text-[#15233a] [overflow-wrap:anywhere]">
-                      {submittedData.chapters}
-                    </dd>
-                  </div>
-                )}
-              </dl>
-
-              {/* Direct professor contact underneath animation & text */}
+              {/* Separate Elevated Direct Contact Card */}
               <section
                 aria-labelledby="direct-contact-title"
-                className="mt-6 rounded-xl border border-[#cfe0f5] bg-[#f4f7fb] p-4 sm:p-5"
+                className="success-card rounded-2xl border border-[#bfd3ec] bg-white p-6 shadow-xs sm:p-7"
               >
-                <p
-                  id="direct-contact-title"
-                  className="text-sm font-semibold tracking-[-0.01em] text-[#172f51]"
-                >
-                  Contacter directement le professeur
-                </p>
-                <p className="mt-1 text-sm text-[#485a72]">
-                  Pour une urgence ou une précision directe, joignez le professeur Hamza Lotfi par
-                  téléphone ou par e-mail :
-                </p>
-
-                <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
-                  <a
-                    href={PROFESSOR_PHONE_HREF}
-                    className={`flex min-h-14 items-center gap-3 rounded-xl border border-[#d6dfea] bg-white px-3.5 py-2.5 transition-colors hover:border-[#254f93] hover:bg-[#eaf0fa]/50 ${FOCUS_RING}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#eaf0fa] text-[#254f93]"
+                <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                  <Artwork
+                    src={assetUrl("assets/formulaire/professor.png")}
+                    alt="Portrait de Hamza Lotfi"
+                    width={72}
+                    height={72}
+                    className="size-[72px] shrink-0 rounded-full object-cover ring-2 ring-[#eaf0fa]"
+                    fallback="HL"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <h2
+                      id="direct-contact-title"
+                      className="text-xl font-bold tracking-[-0.025em] text-[#15233a] sm:text-2xl"
                     >
-                      <svg viewBox="0 0 20 20" fill="currentColor" className="size-4">
-                        <path
-                          fillRule="evenodd"
-                          d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.148a1.5 1.5 0 0 1 1.465 1.175l.716 3.223a1.5 1.5 0 0 1-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 0 0 6.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 0 1 1.767-1.052l3.223.716A1.5 1.5 0 0 1 18 15.352V16.5a1.5 1.5 0 0 1-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 0 1 2.43 8.326 13.019 13.019 0 0 1 2 5V3.5Z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-xs font-medium text-[#586982]">Téléphone</span>
-                      <span className="block truncate text-sm font-semibold text-[#15233a]">
-                        {PROFESSOR_PHONE_DISPLAY}
-                      </span>
-                    </span>
-                  </a>
+                      Contacter directement le professeur
+                    </h2>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-[#485a72] sm:text-base">
+                      Pour une urgence ou une précision directe, joignez le professeur{" "}
+                      <strong className="font-semibold text-[#15233a]">Hamza Lotfi</strong> par
+                      téléphone ou par e-mail :
+                    </p>
+                  </div>
+                </div>
 
-                  <a
-                    href={`mailto:${PROFESSOR_EMAIL}`}
-                    className={`flex min-h-14 items-center gap-3 rounded-xl border border-[#d6dfea] bg-white px-3.5 py-2.5 transition-colors hover:border-[#254f93] hover:bg-[#eaf0fa]/50 ${FOCUS_RING}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#eaf0fa] text-[#254f93]"
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  <div className="flex min-h-16 items-center justify-between gap-2 rounded-xl border border-[#d6dfea] bg-[#f8fafc] p-2.5 transition-colors hover:border-[#254f93]">
+                    <a
+                      href={PROFESSOR_PHONE_HREF}
+                      className={`flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1.5 py-1 ${FOCUS_RING}`}
                     >
-                      <svg viewBox="0 0 20 20" fill="currentColor" className="size-4">
-                        <path d="M3 4a2 2 0 0 0-2 2v1.161l8.441 4.221a1.25 1.25 0 0 0 1.118 0L19 7.162V6a2 2 0 0 0-2-2H3Z" />
-                        <path d="m19 8.839-7.77 3.885a2.75 2.75 0 0 1-2.46 0L1 8.839V14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.839Z" />
-                      </svg>
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-xs font-medium text-[#586982]">E-mail</span>
-                      <span className="block truncate text-sm font-semibold text-[#15233a]">
-                        {PROFESSOR_EMAIL}
+                      <span
+                        aria-hidden="true"
+                        className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#eaf0fa] text-[#254f93]"
+                      >
+                        <svg viewBox="0 0 20 20" fill="currentColor" className="size-5">
+                          <path
+                            fillRule="evenodd"
+                            d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.148a1.5 1.5 0 0 1 1.465 1.175l.716 3.223a1.5 1.5 0 0 1-1.052 1.767l-.933.267c-.41.117-.643.555-.48.95a11.542 11.542 0 0 0 6.254 6.254c.395.163.833-.07.95-.48l.267-.933a1.5 1.5 0 0 1 1.767-1.052l3.223.716A1.5 1.5 0 0 1 18 15.352V16.5a1.5 1.5 0 0 1-1.5 1.5H15c-1.149 0-2.263-.15-3.326-.43A13.022 13.022 0 0 1 2.43 8.326 13.019 13.019 0 0 1 2 5V3.5Z"
+                            clipRule="evenodd"
+                          />
+                        </svg>
                       </span>
-                    </span>
-                  </a>
+                      <span className="min-w-0">
+                        <span className="block text-xs font-medium text-[#586982]">
+                          Téléphone · WhatsApp
+                        </span>
+                        <span className="block truncate text-[15px] font-semibold text-[#15233a]">
+                          {PROFESSOR_PHONE_DISPLAY}
+                        </span>
+                      </span>
+                    </a>
+
+                    <a
+                      href={PROFESSOR_WHATSAPP_HREF}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Contacter le professeur Hamza Lotfi directement sur WhatsApp"
+                      title="Écrire sur WhatsApp"
+                      className={`grid size-11 shrink-0 place-items-center rounded-xl bg-white shadow-xs ring-1 ring-[#d6dfea] transition-transform hover:scale-105 hover:ring-[#23b33a] ${FOCUS_RING}`}
+                    >
+                      <WhatsAppIcon className="size-7" />
+                    </a>
+                  </div>
+
+                  <div className="flex min-h-16 items-center justify-between gap-2 rounded-xl border border-[#d6dfea] bg-[#f8fafc] p-2.5 transition-colors hover:border-[#254f93]">
+                    <a
+                      href={`mailto:${PROFESSOR_EMAIL}`}
+                      className={`flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1.5 py-1 ${FOCUS_RING}`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#eaf0fa] text-[#254f93]"
+                      >
+                        <svg viewBox="0 0 20 20" fill="currentColor" className="size-5">
+                          <path d="M3 4a2 2 0 0 0-2 2v1.161l8.441 4.221a1.25 1.25 0 0 0 1.118 0L19 7.162V6a2 2 0 0 0-2-2H3Z" />
+                          <path d="m19 8.839-7.77 3.885a2.75 2.75 0 0 1-2.46 0L1 8.839V14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.839Z" />
+                        </svg>
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-xs font-medium text-[#586982]">E-mail</span>
+                        <span className="block truncate text-[15px] font-semibold text-[#15233a]">
+                          {PROFESSOR_EMAIL}
+                        </span>
+                      </span>
+                    </a>
+
+                    <a
+                      href={`mailto:${PROFESSOR_EMAIL}`}
+                      aria-label="Envoyer un e-mail directement au professeur Hamza Lotfi"
+                      title="Envoyer un e-mail"
+                      className={`grid size-11 shrink-0 place-items-center rounded-xl bg-white text-[#254f93] shadow-xs ring-1 ring-[#d6dfea] transition-transform hover:scale-105 hover:ring-[#254f93] ${FOCUS_RING}`}
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="size-6"
+                      >
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      </svg>
+                    </a>
+                  </div>
                 </div>
               </section>
 
-              {/* Navigation actions */}
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={handleResetToForm}
-                  className={`inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#172f51] px-4 text-base font-semibold text-white transition-colors hover:bg-[#25436b] ${FOCUS_RING}`}
-                >
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    className="size-4"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  <span>Retour au formulaire</span>
-                </button>
+              {/* Summary & Navigation Card */}
+              <section className="rounded-2xl border border-[#d6dfea] bg-white p-6 shadow-xs sm:p-7">
+                {submittedData && (
+                  <dl className="mb-6 grid gap-2.5 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4 text-sm sm:grid-cols-2">
+                    <div>
+                      <dt className="text-xs font-medium text-[#586982]">Élève</dt>
+                      <dd className="mt-0.5 font-semibold text-[#15233a]">{submittedData.name}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-medium text-[#586982]">Téléphone</dt>
+                      <dd className="mt-0.5 font-semibold text-[#15233a]">{submittedData.phone}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-medium text-[#586982]">Classe / Parcours</dt>
+                      <dd className="mt-0.5 font-semibold text-[#15233a]">
+                        {[submittedData.studentClass, submittedData.higherCycle]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs font-medium text-[#586982]">Matières</dt>
+                      <dd className="mt-0.5 font-semibold text-[#15233a]">
+                        {submittedData.subjects.join(", ")}
+                      </dd>
+                    </div>
+                    {submittedData.chapters && (
+                      <div className="sm:col-span-2">
+                        <dt className="text-xs font-medium text-[#586982]">Chapitres à revoir</dt>
+                        <dd className="mt-0.5 text-[#15233a] [overflow-wrap:anywhere]">
+                          {submittedData.chapters}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
 
-                <a
-                  href={PROFESSOR_PROFILE_URL}
-                  className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-[#a0afc3] bg-white px-4 text-base font-semibold text-[#172f51] transition-colors hover:bg-[#f4f7fb] ${FOCUS_RING}`}
-                >
-                  <span>Aller sur intelotfey.com</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </section>
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={handleResetToForm}
+                    className={`inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#172f51] px-4 text-base font-semibold text-white transition-colors hover:bg-[#25436b] ${FOCUS_RING}`}
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      className="size-4"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    <span>Retour au formulaire</span>
+                  </button>
+
+                  <a
+                    href={PROFESSOR_PROFILE_URL}
+                    className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-[#a0afc3] bg-white px-4 text-base font-semibold text-[#172f51] transition-colors hover:bg-[#f4f7fb] ${FOCUS_RING}`}
+                  >
+                    <span>Aller sur intelotfey.com</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </section>
+            </div>
           ) : (
             /* Formulaire View */
             <>
@@ -803,9 +929,10 @@ export default function FormulairePage() {
                             name="class"
                             value={option}
                             checked={checked}
-                            required
+                            required={!higherCycle}
                             onChange={() => {
                               setStudentClass(option);
+                              setHigherCycle("");
                               setSubmitError(null);
                             }}
                             className="visually-hidden"
@@ -822,6 +949,59 @@ export default function FormulairePage() {
                         </label>
                       );
                     })}
+                  </div>
+
+                  <div className="mt-4">
+                    <p id="higher-cycle-label" className="text-sm font-medium text-[#485a72]">
+                      Si ce n’est pas votre classe, autre parcours{" "}
+                      <span className="font-normal text-[#586982]">(facultatif)</span>
+                    </p>
+                    <div
+                      role="group"
+                      aria-labelledby="higher-cycle-label"
+                      className="mt-2 grid gap-2.5 min-[520px]:grid-cols-3"
+                    >
+                      {HIGHER_CYCLES.map((cycle) => {
+                        const checked = higherCycle === cycle;
+                        return (
+                          <label
+                            key={cycle}
+                            className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-[15px] font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#254f93] ${
+                              checked
+                                ? "border-[#254f93] bg-[#eaf0fa] text-[#172f51]"
+                                : "border-[#a0afc3] bg-white text-[#15233a] hover:bg-[#f4f7fb]"
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              name="higherCycle"
+                              value={cycle}
+                              checked={checked}
+                              onChange={() => {
+                                setHigherCycle((prev) => {
+                                  const next = prev === cycle ? "" : cycle;
+                                  if (next) setStudentClass("");
+                                  return next;
+                                });
+                                setSubmitError(null);
+                              }}
+                              className="visually-hidden"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className={`grid size-4 shrink-0 place-items-center rounded-[3px] border text-xs font-bold leading-none transition-colors ${
+                                checked
+                                  ? "border-[#254f93] bg-[#254f93] text-white"
+                                  : "border-[#586982] bg-white text-transparent"
+                              }`}
+                            >
+                              ✓
+                            </span>
+                            <span className="min-w-0 leading-snug">{cycle}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
                   </div>
                   <ErrorMessage id="student-class-error" message={visibleErrors.studentClass} />
                 </fieldset>
