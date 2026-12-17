@@ -14,6 +14,22 @@ const CLASSES = ["TSI 1", "TSI 2", "MP – 2ᵉ année"] as const;
 const HIGHER_CYCLES = ["Ingénieur", "Master", "PhD"] as const;
 const SUBJECTS = ["Informatique", "Sciences industrielles (SI)"] as const;
 
+const professorCredentials = [
+  { name: "eWPTX", image: "0cd11.svg", kind: "badge" },
+  { name: "eMAPT", image: "0ebb0.svg", kind: "badge" },
+  { name: "CompTIA Security+", image: "56e47.png", kind: "logo" },
+  { name: "Cisco Network Defense", image: "609d7.png", kind: "logo" },
+  { name: "ICIP", image: "413b2.png", kind: "logo" },
+  { name: "CRTP", image: "09805.png", kind: "portrait" },
+  { name: "ACFE", image: "1d184.png", kind: "logo" },
+  { name: "EC-Council", image: "799f1.png", kind: "logo" },
+  {
+    name: "Master’s Degree · Cybersecurity, Data Center Operations, and Communication Systems Management",
+    image: "93d49.png",
+    kind: "logo",
+  },
+] as const;
+
 type ClassOption = (typeof CLASSES)[number];
 type HigherCycleOption = (typeof HIGHER_CYCLES)[number];
 type SubjectOption = (typeof SUBJECTS)[number];
@@ -644,6 +660,53 @@ export default function FormulairePage() {
                       </svg>
                     </a>
                   </div>
+                </div>
+              </section>
+
+              <section
+                aria-labelledby="professor-credentials-title"
+                className="success-card overflow-hidden rounded-2xl border border-[#d6dfea] bg-white py-6 shadow-xs sm:py-7"
+              >
+                <div className="px-6 sm:px-7">
+                  <p className="text-xs font-semibold tracking-[0.08em] text-[#254f93]">
+                    PARCOURS &amp; FORMATION
+                  </p>
+                  <h2
+                    id="professor-credentials-title"
+                    className="mt-2 text-xl font-bold tracking-[-0.025em] text-[#15233a] sm:text-2xl"
+                  >
+                    Certifications du professeur
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#485a72] sm:text-base">
+                    Faites défiler pour découvrir ses certifications et son master à la Faculté
+                    des Sciences et Techniques de Settat.
+                  </p>
+                </div>
+                <div
+                  className="success-certification-strip mt-5"
+                  role="region"
+                  aria-label="Certifications et diplôme du professeur"
+                  tabIndex={0}
+                >
+                  {professorCredentials.map((credential) => (
+                    <article className="success-certification" key={credential.name}>
+                      <figure
+                        className={`certification ${credential.kind === "badge" ? "" : "certification--framed"}`}
+                      >
+                        <img
+                          className={
+                            credential.kind === "badge"
+                              ? ""
+                              : `certification__image certification__image--${credential.kind}`
+                          }
+                          src={assetUrl(`assets/${credential.image}`)}
+                          alt={credential.name}
+                          loading="lazy"
+                        />
+                      </figure>
+                      <p>{credential.name}</p>
+                    </article>
+                  ))}
                 </div>
               </section>
 

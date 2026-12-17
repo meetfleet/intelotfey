@@ -1246,6 +1246,40 @@
   }
 }
 
+.success-certification-strip {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 0.75rem 1.5rem 1rem;
+  scroll-padding-inline: 1.5rem;
+  scroll-snap-type: x proximity;
+  scrollbar-color: #9a9a9a transparent;
+  scrollbar-width: thin;
+}
+
+.success-certification {
+  display: grid;
+  width: 8rem;
+  flex: 0 0 8rem;
+  justify-items: center;
+  gap: 0.75rem;
+  scroll-snap-align: start;
+  text-align: center;
+}
+
+.success-certification .certification {
+  width: 7rem;
+  flex-basis: 7rem;
+}
+
+.success-certification p {
+  color: #485a72;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 521px) and (max-width: 800px) and (pointer: coarse) {
   body:has(.tool-card[data-active="true"]) { overflow: hidden; }
   .tool-grid { perspective: none; }
