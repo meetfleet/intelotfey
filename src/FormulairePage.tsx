@@ -532,7 +532,7 @@ export default function FormulairePage() {
               >
                 <div className="flex flex-col items-center text-center">
                   <Artwork
-                    src={assetUrl("assets/formulaire/professor.png")}
+                    src={assetUrl("assets/formulaire/professor.webp")}
                     alt="Portrait de Hamza Lotfi"
                     width={80}
                     height={80}
@@ -781,7 +781,7 @@ export default function FormulairePage() {
                   className="mt-1 flex w-full flex-col items-start gap-4 rounded-2xl border border-[#d6dfea] bg-white p-4 shadow-xs min-[440px]:flex-row min-[440px]:items-center sm:p-5"
                 >
                   <Artwork
-                    src={assetUrl("assets/formulaire/professor.png")}
+                    src={assetUrl("assets/formulaire/professor.webp")}
                     alt="Portrait de Hamza Lotfi"
                     width={68}
                     height={68}
