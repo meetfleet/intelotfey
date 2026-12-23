@@ -83,11 +83,6 @@ const certifications: Certification[] = [
 
 const degrees = [
   {
-    image: "39f3c.png",
-    school: "Brevet de Technicien Supérieur (BTS)",
-    degree: "Senior Technician Degree — IT Computer systems and networks",
-  },
-  {
     image: "93d49.png",
     school: "Faculty of Sciences and Techniques",
     degree:
