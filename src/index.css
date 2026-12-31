@@ -99,6 +99,34 @@
   object-fit: contain;
 }
 
+.hero__lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.55rem;
+  min-width: 2.25rem;
+  padding: 0 0.48rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-family: "Inter:Semi Bold", Inter, Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
+.hero__lang-switch:hover,
+.hero__lang-switch:focus-visible {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+  outline: none;
+}
+
 .hero h1 {
   position: absolute;
   right: 4vw;

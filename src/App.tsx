@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent, type PointerEvent, type FormEvent } from "react";
 import EncryptedTextDemoSecond from "@/components/encrypted-text-demo-2";
+import { translations, type Lang } from "@/lib/i18n";
 
 const publicFile = (file: string) => `${import.meta.env.BASE_URL}${file}`;
 const asset = (file: string) => publicFile(`assets/${file}`);
@@ -79,20 +80,6 @@ const certifications: Certification[] = [
     },
   },
   { name: "EC-Council", image: "799f1.png", kind: "logo" },
-];
-
-const degrees = [
-  {
-    image: "93d49.png",
-    school: "Faculty of Sciences and Techniques",
-    degree:
-      "Master's Degree, Cybersecurity, Data Center Operations, and Communication Systems Management",
-  },
-  {
-    image: "93d49.png",
-    school: "Faculty of Sciences and Techniques",
-    degree: "Bachelor's Degree, Telecommunication Networks and Technologies",
-  },
 ];
 
 type Disclosure = {
@@ -199,7 +186,15 @@ function SectionTitle({
   );
 }
 
-function CertificationCard({ name, image, kind, credential }: Certification) {
+type Translation = (typeof translations)[Lang];
+
+function CertificationCard({
+  name,
+  image,
+  kind,
+  credential,
+  copy,
+}: Certification & { copy: Translation["certifications"] }) {
   const certificateDialog = useRef<HTMLDialogElement>(null);
   const certificateTrigger = useRef<HTMLButtonElement>(null);
   const certificateCard = useRef<HTMLElement>(null);
@@ -269,18 +264,18 @@ function CertificationCard({ name, image, kind, credential }: Certification) {
         className="certification__preview"
         type="button"
         onClick={(event) => openCertificate(event.currentTarget)}
-        aria-label={`View ${name} certificate`}
+        aria-label={copy.viewAria(name)}
       >
         <span className="certification__paper">
           <img
             src={publicFile(`certificate-previews/${credential.slug}.jpg`)}
-            alt={`Preview of the ${name} certificate`}
+            alt={copy.previewAlt(name)}
           />
         </span>
         <span className="certification__glass">
-          <span className="certification__eyebrow">Verified certification</span>
+          <span className="certification__eyebrow">{copy.eyebrow}</span>
           <strong>{credential.title}</strong>
-          <span className="certification__action">View certificate</span>
+          <span className="certification__action">{copy.action}</span>
         </span>
       </button>
       <dialog
@@ -298,14 +293,14 @@ function CertificationCard({ name, image, kind, credential }: Certification) {
         <div className="certificate-modal__panel">
           <header className="certificate-modal__header">
             <div>
-              <p>Verified certification</p>
+              <p>{copy.eyebrow}</p>
               <h2 id={`certificate-title-${credential.slug}`}>{credential.title}</h2>
             </div>
             <button
               className="certificate-modal__close"
               type="button"
               onClick={closeCertificate}
-              aria-label="Close certificate preview"
+              aria-label={copy.closeAria}
             >
               ×
             </button>
@@ -313,7 +308,7 @@ function CertificationCard({ name, image, kind, credential }: Certification) {
           <div className="certificate-modal__paper">
             <img
               src={publicFile(`certificate-previews/${credential.slug}.jpg`)}
-              alt={`${credential.title} certificate`}
+              alt={copy.modalAlt(credential.title)}
             />
           </div>
         </div>
@@ -331,7 +326,7 @@ function CertificationCard({ name, image, kind, credential }: Certification) {
         onPointerEnter={positionCertificatePreview}
         onFocus={positionCertificatePreview}
       >
-        <img src={asset(image)} alt={`${name} certification badge`} />
+        <img src={asset(image)} alt={copy.badgeAlt(name)} />
         {preview}
       </figure>
     );
@@ -350,16 +345,37 @@ function CertificationCard({ name, image, kind, credential }: Certification) {
       <img
         className={`certification__image certification__image--${kind}`}
         src={asset(image)}
-        alt={`${name} certification badge`}
+        alt={copy.badgeAlt(name)}
       />
       {preview}
     </figure>
   );
 }
 
-function DisclosureRecord({ record, index }: { record: Disclosure; index: number }) {
+function DisclosureRecord({
+  record,
+  index,
+  copy,
+}: {
+  record: Disclosure;
+  index: number;
+  copy: Translation["recognition"];
+}) {
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<number | undefined>(undefined);
+  const translated = copy.disclosures[record.id as keyof typeof copy.disclosures] as
+    | {
+        vendor: string;
+        classification?: string;
+        published?: string;
+        summary: string;
+        advisoryLabel?: string;
+      }
+    | undefined;
+  const vendor = translated?.vendor ?? record.vendor;
+  const classification = translated?.classification ?? record.classification;
+  const published = translated?.published ?? record.published;
+  const summary = translated?.summary ?? record.summary;
 
   const copyId = async () => {
     try {
@@ -388,14 +404,14 @@ function DisclosureRecord({ record, index }: { record: Disclosure; index: number
           {record.id}
         </a>
         <p className="disclosure__target">
-          {record.vendor}
+          {vendor}
           {record.product && <span> · {record.product}</span>}
         </p>
       </div>
 
       <div className="disclosure__detail">
         <div className="disclosure__status">
-          <span className="disclosure__badge">{record.severity}</span>
+          <span className="disclosure__badge">{copy.severityLabel[record.severity]}</span>
           {typeof record.score === "number" && (
             <span className="disclosure__score">
               <span>CVSS</span> {record.score.toFixed(1)}
@@ -403,23 +419,23 @@ function DisclosureRecord({ record, index }: { record: Disclosure; index: number
           )}
         </div>
 
-        <p className="disclosure__summary">{record.summary}</p>
+        <p className="disclosure__summary">{summary}</p>
 
-        {(record.cwe || record.published) && (
+        {(record.cwe || published) && (
           <dl className="disclosure__facts">
             {record.cwe && (
               <div>
-                <dt>Weakness</dt>
+                <dt>{copy.weakness}</dt>
                 <dd>
                   {record.cwe}
-                  {record.classification && ` · ${record.classification}`}
+                  {classification && ` · ${classification}`}
                 </dd>
               </div>
             )}
-            {record.published && (
+            {published && (
               <div>
-                <dt>Published</dt>
-                <dd>{record.published}</dd>
+                <dt>{copy.published}</dt>
+                <dd>{published}</dd>
               </div>
             )}
           </dl>
@@ -432,7 +448,7 @@ function DisclosureRecord({ record, index }: { record: Disclosure; index: number
             target="_blank"
             rel="noreferrer"
           >
-            NVD record <span aria-hidden="true">↗</span>
+            {copy.nvdRecord} <span aria-hidden="true">↗</span>
           </a>
           <a
             className="disclosure-action"
@@ -440,7 +456,7 @@ function DisclosureRecord({ record, index }: { record: Disclosure; index: number
             target="_blank"
             rel="noreferrer"
           >
-            CVE.org <span aria-hidden="true">↗</span>
+            {copy.cveOrg} <span aria-hidden="true">↗</span>
           </a>
           {record.advisories?.map((advisory) => (
             <a
@@ -450,7 +466,7 @@ function DisclosureRecord({ record, index }: { record: Disclosure; index: number
               target="_blank"
               rel="noreferrer"
             >
-              {advisory.label} <span aria-hidden="true">↗</span>
+              {translated?.advisoryLabel ?? advisory.label} <span aria-hidden="true">↗</span>
             </a>
           ))}
           <button
@@ -458,7 +474,7 @@ function DisclosureRecord({ record, index }: { record: Disclosure; index: number
             type="button"
             onClick={copyId}
           >
-            {copied ? "Copied" : "Copy ID"}
+            {copied ? copy.copied : copy.copyId}
           </button>
         </div>
       </div>
@@ -475,6 +491,7 @@ function ToolCard({
   projectUrl,
   storyUrl,
   markClass = "",
+  copy,
 }: {
   title: string;
   photo: string;
@@ -484,6 +501,7 @@ function ToolCard({
   projectUrl: string;
   storyUrl?: string;
   markClass?: string;
+  copy: Translation["tools"];
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const cardRef = useRef<HTMLElement>(null);
@@ -536,7 +554,7 @@ function ToolCard({
         ref={cardRef}
         className="tool-card"
         tabIndex={0}
-        aria-label={`${title} motion preview`}
+        aria-label={copy.motionPreviewAria(title)}
         onPointerEnter={(event) => activatePreview(event.currentTarget)}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
@@ -566,14 +584,14 @@ function ToolCard({
         />
         <span className="tool-card__hint">
           <span aria-hidden="true" />
-          Motion preview
+          {copy.motionPreview}
         </span>
-        <button className="tool-card__close" type="button" onClick={closePreview} aria-label="Exit full-screen preview">
+        <button className="tool-card__close" type="button" onClick={closePreview} aria-label={copy.exitPreviewAria}>
           <span aria-hidden="true">×</span>
         </button>
         {storyUrl && (
-          <a className="tool-card__story" href={storyUrl} aria-label={`Read the ${title} project story`}>
-            Read the project story <span aria-hidden="true">↗</span>
+          <a className="tool-card__story" href={storyUrl} aria-label={copy.readStoryAria(title)}>
+            {copy.readStory} <span aria-hidden="true">↗</span>
           </a>
         )}
       </article>
@@ -582,7 +600,7 @@ function ToolCard({
         href={projectUrl}
         target="_blank"
         rel="noreferrer"
-        aria-label={`Open ${title} on GitLab`}
+        aria-label={copy.gitlabAria(title)}
       >
         <svg
           className="tool-project__gitlab"
@@ -614,7 +632,7 @@ function ToolCard({
           />
         </svg>
         <span>
-          <span className="tool-project__prefix">Get the Project in </span>
+          <span className="tool-project__prefix">{copy.gitlabPrefix}</span>
           GitLab
         </span>
       </a>
@@ -623,9 +641,21 @@ function ToolCard({
 }
 
 function App() {
+  const [lang, setLang] = useState<Lang>(() => {
+    if (typeof window === "undefined") return "en";
+    return window.localStorage.getItem("intelotfey-lang") === "fr" ? "fr" : "en";
+  });
+  const t = translations[lang];
   const contactDialog = useRef<HTMLDialogElement>(null);
   const contactTrigger = useRef<HTMLButtonElement>(null);
   const [contactSent, setContactSent] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    window.localStorage.setItem("intelotfey-lang", lang);
+  }, [lang]);
+
+  const toggleLang = () => setLang((current) => (current === "en" ? "fr" : "en"));
 
   useEffect(() => {
     const layers = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
@@ -720,8 +750,11 @@ function App() {
   const submitContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const subject = `Website message from ${form.get("name")}`;
-    const body = `Name: ${form.get("name")}\nEmail: ${form.get("email")}\n\n${form.get("message")}`;
+    const name = String(form.get("name") ?? "");
+    const email = String(form.get("email") ?? "");
+    const message = String(form.get("message") ?? "");
+    const subject = t.dialog.mailSubject(name);
+    const body = t.dialog.mailBody(name, email, message);
     window.location.href = `mailto:intelotfey@atomicmail.io?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setContactSent(true);
   };
@@ -733,43 +766,52 @@ function App() {
         <img
           className="hero__logo"
           src={asset("9fc4c.svg")}
-          alt="Personal monogram"
+          alt={t.header.logoAlt}
           data-parallax="6"
         />
-        <nav className="hero__socials" aria-label="Social links" data-parallax="5">
-          <a href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer" aria-label="Moroccan government profile">
+        <nav className="hero__socials" aria-label={t.header.socialNavAria} data-parallax="5">
+          <button
+            className="hero__lang-switch"
+            type="button"
+            onClick={toggleLang}
+            aria-label={t.header.langSwitchAria}
+          >
+            {t.header.langSwitchLabel}
+          </button>
+          <a href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer" aria-label={t.header.govAria}>
             <img src={asset("9d28b.png")} alt="" />
           </a>
-          <a href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+          <a href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer" aria-label={t.header.linkedinAria}>
             <img src={asset("69152.svg")} alt="" />
           </a>
         </nav>
         <h1 id="hero-title" data-parallax="14">
-          <EncryptedTextDemoSecond />
+          <EncryptedTextDemoSecond terms={t.heroTerms} />
         </h1>
       </section>
 
       <section className="section certifications-section">
         <div className="section__intro">
           <SectionTitle
-            title="Certifications"
-            subtitle="Adversary-grade intelligence meets full-spectrum defense."
+            title={t.certifications.title}
+            subtitle={t.certifications.subtitle}
           />
           <p className="section__description" data-parallax="5">
-            Validated capability across offensive operations, core enterprise infrastructure, and
-            critical system protection. Designed to pair deep technical exploitation with the
-            strategic foresight needed to dissect complex architectures, outmaneuver persistent
-            threats, and harden high-value environments before they are compromised.
+            {t.certifications.description}
           </p>
         </div>
         <div
           className="certifications-strip"
           role="region"
-          aria-label="Certification badges"
+          aria-label={t.certifications.regionAria}
           tabIndex={0}
         >
           {certifications.map((certification) => (
-            <CertificationCard key={certification.name} {...certification} />
+            <CertificationCard
+              key={certification.name}
+              {...certification}
+              copy={t.certifications}
+            />
           ))}
         </div>
       </section>
@@ -777,18 +819,16 @@ function App() {
       <section className="section academics-section">
         <div className="academics-section__intro">
           <p className="section__description" data-parallax="5">
-            Practical tech trends evolve quickly, yet structured academic study builds enduring
-            depth, cultivating rigor, institutional perspective, and genuine respect for academic
-            mentorship.
+            {t.academics.description}
           </p>
           <SectionTitle
-            title="Academic Roots"
-            subtitle="Adversary-grade intelligence meets full-spectrum defense."
+            title={t.academics.title}
+            subtitle={t.academics.subtitle}
             align="right"
           />
         </div>
         <div className="degree-timeline" data-parallax="10">
-          {degrees.map((degree, index) => (
+          {t.academics.degrees.map((degree) => (
             <article className="degree" key={degree.degree}>
               <img src={asset(degree.image)} alt="" />
               <p className="degree__school">{degree.school}</p>
@@ -801,24 +841,27 @@ function App() {
       <section className="section recognition-section">
         <div className="section__intro">
           <SectionTitle
-            title="Recognition Worldwide"
-            subtitle="Responsible disclosure · Discovered CVEs"
+            title={t.recognition.title}
+            subtitle={t.recognition.subtitle}
           />
           <p className="section__description" data-parallax="5">
-            Vulnerabilities found, verified, and reported through coordinated disclosure. Each
-            record traces a finding from first analysis to vendor remediation, documented so
-            defenders can verify, prioritise, and patch with confidence.
+            {t.recognition.description}
           </p>
         </div>
         <div className="disclosure-list" data-reveal>
           {disclosures.map((disclosure, index) => (
-            <DisclosureRecord key={disclosure.id} record={disclosure} index={index} />
+            <DisclosureRecord
+              key={disclosure.id}
+              record={disclosure}
+              index={index}
+              copy={t.recognition}
+            />
           ))}
         </div>
       </section>
 
       <section className="section tools-section" id="tools-section">
-        <SectionTitle title="Skill Tools Peak" subtitle="Purpose-built tools for penetration testing, intelligence gathering, and hands-on cybersecurity research." />
+        <SectionTitle title={t.tools.title} subtitle={t.tools.subtitle} />
         <div className="tool-grid">
           <ToolCard
             title="Neverest"
@@ -829,6 +872,7 @@ function App() {
             projectUrl="https://gitlab.com/intelotfey/neverest"
             storyUrl={`${import.meta.env.BASE_URL}blog/neverest/index.html`}
             markClass="tool-card__mark--neverest"
+            copy={t.tools}
           />
           <ToolCard
             title="Himalaya"
@@ -837,26 +881,27 @@ function App() {
             nameAsset="12965.svg"
             markAsset="f3852.svg"
             projectUrl="https://gitlab.com/intelotfey/himalaya"
+            copy={t.tools}
           />
         </div>
         <article className="neverest-feature" data-reveal>
           <div className="neverest-feature__copy">
-            <p className="neverest-feature__eyebrow">A field guide · 18 min read</p>
-            <h2>A mission control simulator.<br /><span>Except the data is real.</span></h2>
-            <p>One living globe. Flights, satellites, storms, public cameras, radio, and the questions that connect them. Take a closer look at Neverest and the signals hiding in plain sight.</p>
-            <a className="neverest-feature__link" href={`${import.meta.env.BASE_URL}blog/neverest/index.html`}>Explore the story <span aria-hidden="true">↗</span></a>
+            <p className="neverest-feature__eyebrow">{t.tools.feature.eyebrow}</p>
+            <h2>{t.tools.feature.titleLine1}<br /><span>{t.tools.feature.titleLine2}</span></h2>
+            <p>{t.tools.feature.description}</p>
+            <a className="neverest-feature__link" href={`${import.meta.env.BASE_URL}blog/neverest/index.html`}>{t.tools.feature.cta} <span aria-hidden="true">↗</span></a>
           </div>
-          <a className="neverest-feature__visual" href={`${import.meta.env.BASE_URL}blog/neverest/index.html`} aria-label="Read the Neverest feature story">
-            <img className="neverest-feature__hero" src={publicFile("blog/neverest/media/hero.webp")} alt="Animated Neverest globe with live signal layers" loading="lazy" />
-            <img className="neverest-feature__tile neverest-feature__tile--flight" src={publicFile("blog/neverest/media/flights.webp")} alt="Aircraft and vessels moving across the globe" loading="lazy" />
-            <img className="neverest-feature__tile neverest-feature__tile--weather" src={publicFile("blog/neverest/media/weather.webp")} alt="Animated weather systems across the globe" loading="lazy" />
-            <span className="neverest-feature__stamp">NEVEREST / FIELD NOTES 01</span>
+          <a className="neverest-feature__visual" href={`${import.meta.env.BASE_URL}blog/neverest/index.html`} aria-label={t.tools.feature.visualAria}>
+            <img className="neverest-feature__hero" src={publicFile("blog/neverest/media/hero.webp")} alt={t.tools.feature.heroAlt} loading="lazy" />
+            <img className="neverest-feature__tile neverest-feature__tile--flight" src={publicFile("blog/neverest/media/flights.webp")} alt={t.tools.feature.flightAlt} loading="lazy" />
+            <img className="neverest-feature__tile neverest-feature__tile--weather" src={publicFile("blog/neverest/media/weather.webp")} alt={t.tools.feature.weatherAlt} loading="lazy" />
+            <span className="neverest-feature__stamp">{t.tools.feature.stamp}</span>
           </a>
         </article>
       </section>
 
       <section className="section coming-soon-section">
-        <SectionTitle title="Coming Soon" subtitle="Tech evolution never stops, same as work" />
+        <SectionTitle title={t.comingSoon.title} subtitle={t.comingSoon.subtitle} />
         <div className="coming-soon-grid" data-parallax="8">
           <img src={asset("b4a98.svg")} alt="maunakea" />
           <img src={asset("1b24b.svg")} alt="toubkal" />
@@ -865,38 +910,38 @@ function App() {
       </section>
       <section className="section research-section" aria-labelledby="research-title">
         <div className="research-section__copy" data-reveal>
-          <p className="research-section__eyebrow">Beyond the toolkit</p>
-          <h2 id="research-title">Research with impact beyond the lab.</h2>
+          <p className="research-section__eyebrow">{t.research.eyebrow}</p>
+          <h2 id="research-title">{t.research.title}</h2>
         </div>
         <div className="research-section__detail" data-reveal>
-          <p>Security research is most useful when it gives people a clearer path to act. I investigate vulnerabilities, document what matters, and turn findings into practical improvements.</p>
-          <a href="https://gitlab.com/intelotfey" target="_blank" rel="noreferrer">Explore research <span aria-hidden="true">↗</span></a>
+          <p>{t.research.description}</p>
+          <a href="https://gitlab.com/intelotfey" target="_blank" rel="noreferrer">{t.research.cta} <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
     <footer className="contact" id="contact" aria-labelledby="contact-title">
-      <p className="contact__eyebrow" data-reveal>06 / A conversation starts here</p>
+      <p className="contact__eyebrow" data-reveal>{t.contact.eyebrow}</p>
       <div className="contact__body">
-        <h2 className="contact__title" id="contact-title" data-reveal>Have a question worth building around?</h2>
+        <h2 className="contact__title" id="contact-title" data-reveal>{t.contact.title}</h2>
         <div className="contact__aside" data-reveal>
-          <p className="contact__lede">For thoughtful conversations about security, research, and the systems people rely on.</p>
-          <button className="contact__cta" type="button" onClick={(event) => openContact(event.currentTarget)}><span>Start a conversation</span><span className="contact__cta-arrow" aria-hidden="true">↗</span></button>
+          <p className="contact__lede">{t.contact.lede}</p>
+          <button className="contact__cta" type="button" onClick={(event) => openContact(event.currentTarget)}><span>{t.contact.cta}</span><span className="contact__cta-arrow" aria-hidden="true">↗</span></button>
         </div>
       </div>
       <ul className="channels">
-        <li data-reveal><a className="channel" href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">in</span><span className="channel__text"><span className="channel__name">LinkedIn</span><span className="channel__hint">/in/intelotfey</span></span><span className="channel__arrow">↗</span></a></li>
-        <li data-reveal><a className="channel" href="mailto:intelotfey@atomicmail.io"><span className="channel__icon" aria-hidden="true">@</span><span className="channel__text"><span className="channel__name">Email</span><span className="channel__hint">intelotfey@atomicmail.io</span></span><span className="channel__arrow">↗</span></a></li>
-        <li data-reveal><a className="channel" href="tel:+212628090072"><span className="channel__icon" aria-hidden="true">✆</span><span className="channel__text"><span className="channel__name">Phone</span><span className="channel__hint">+212 628 090 072</span></span><span className="channel__arrow">↗</span></a></li>
-        <li data-reveal><a className="channel" href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">↗</span><span className="channel__text"><span className="channel__name">Moroccan Government</span><span className="channel__hint">cg.gov.ma</span></span><span className="channel__arrow">↗</span></a></li>
+        <li data-reveal><a className="channel" href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">in</span><span className="channel__text"><span className="channel__name">{t.contact.channels.linkedin}</span><span className="channel__hint">/in/intelotfey</span></span><span className="channel__arrow">↗</span></a></li>
+        <li data-reveal><a className="channel" href="mailto:intelotfey@atomicmail.io"><span className="channel__icon" aria-hidden="true">@</span><span className="channel__text"><span className="channel__name">{t.contact.channels.email}</span><span className="channel__hint">intelotfey@atomicmail.io</span></span><span className="channel__arrow">↗</span></a></li>
+        <li data-reveal><a className="channel" href="tel:+212628090072"><span className="channel__icon" aria-hidden="true">✆</span><span className="channel__text"><span className="channel__name">{t.contact.channels.phone}</span><span className="channel__hint">+212 628 090 072</span></span><span className="channel__arrow">↗</span></a></li>
+        <li data-reveal><a className="channel" href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer"><span className="channel__icon" aria-hidden="true">↗</span><span className="channel__text"><span className="channel__name">{t.contact.channels.gov}</span><span className="channel__hint">cg.gov.ma</span></span><span className="channel__arrow">↗</span></a></li>
       </ul>
-      <div className="contact__bottom"><p>Hamza Lotfi · Independent creator <span className="contact__copy">© 2026 Intelotfey</span></p><p className="contact__motto">Security. Systems. Research.</p><a href="#hero-title">Back to top ↑</a></div>
+      <div className="contact__bottom"><p>{t.contact.bottom} <span className="contact__copy">© 2026 Intelotfey</span></p><p className="contact__motto">{t.contact.motto}</p><a href="#hero-title">{t.contact.backToTop}</a></div>
       <p className="contact__mark" aria-hidden="true">intelotfi<span /></p>
     </footer>
     <dialog className="contact-dialog" ref={contactDialog} onClick={(event) => { if (event.target === event.currentTarget) closeContact(); }} onCancel={(event) => { event.preventDefault(); closeContact(); }} aria-labelledby="dialog-title">
       <div className="contact-dialog__shell">
-        <button className="contact-dialog__close" type="button" onClick={closeContact} aria-label="Close contact form">×</button>
-        <aside className="contact-dialog__side"><p className="contact-dialog__eyebrow">Start a conversation</p><h2 id="dialog-title">Have a question worth building around?</h2><p>Write to me directly. Every message is read by a person.</p><div className="contact-dialog__links"><a href="mailto:intelotfey@atomicmail.io">intelotfey@atomicmail.io</a><a href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer">LinkedIn /in/intelotfey</a><a href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer">Moroccan Government</a><a href="tel:+212628090072">+212 628 090 072</a></div></aside>
-        <div className="contact-dialog__main">{contactSent ? <div className="contact-dialog__success"><p className="contact-dialog__eyebrow">Message prepared</p><h3>Thank you.</h3><p>Your email app should open with your message ready to send.</p><button className="contact-dialog__submit" type="button" onClick={closeContact}>Back to the site <span>↗</span></button></div> : <form className="contact-form" onSubmit={submitContact}><label>Your name<input name="name" autoComplete="name" required maxLength={80} /></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength={120} /></label><label className="contact-form__message">Message<textarea name="message" rows={5} required maxLength={2000} placeholder="A few lines about what you have in mind." /></label><div className="contact-form__foot"><button className="contact-dialog__submit" type="submit">Send message <span>→</span></button><p>Straight to my inbox. No newsletter, no lists.</p></div></form>}</div>
+        <button className="contact-dialog__close" type="button" onClick={closeContact} aria-label={t.dialog.closeAria}>×</button>
+        <aside className="contact-dialog__side"><p className="contact-dialog__eyebrow">{t.dialog.eyebrow}</p><h2 id="dialog-title">{t.dialog.title}</h2><p>{t.dialog.sideNote}</p><div className="contact-dialog__links"><a href="mailto:intelotfey@atomicmail.io">intelotfey@atomicmail.io</a><a href="https://www.linkedin.com/in/intelotfey/" target="_blank" rel="noreferrer">LinkedIn /in/intelotfey</a><a href="https://www.cg.gov.ma/fr/node/12346" target="_blank" rel="noreferrer">{t.dialog.govLabel}</a><a href="tel:+212628090072">+212 628 090 072</a></div></aside>
+        <div className="contact-dialog__main">{contactSent ? <div className="contact-dialog__success"><p className="contact-dialog__eyebrow">{t.dialog.successEyebrow}</p><h3>{t.dialog.successTitle}</h3><p>{t.dialog.successBody}</p><button className="contact-dialog__submit" type="button" onClick={closeContact}>{t.dialog.successBack} <span>↗</span></button></div> : <form className="contact-form" onSubmit={submitContact}><label>{t.dialog.nameLabel}<input name="name" autoComplete="name" required maxLength={80} /></label><label>{t.dialog.emailLabel}<input name="email" type="email" autoComplete="email" required maxLength={120} /></label><label className="contact-form__message">{t.dialog.messageLabel}<textarea name="message" rows={5} required maxLength={2000} placeholder={t.dialog.messagePlaceholder} /></label><div className="contact-form__foot"><button className="contact-dialog__submit" type="submit">{t.dialog.submit} <span>→</span></button><p>{t.dialog.footnote}</p></div></form>}</div>
       </div>
     </dialog>
     </>

@@ -15,17 +15,21 @@ const SECURITY_TERMS = [
   "Resilience",
 ];
 
-export default function EncryptedTextDemoSecond() {
+export default function EncryptedTextDemoSecond({
+  terms = SECURITY_TERMS,
+}: {
+  terms?: readonly string[];
+}) {
   const [termIndex, setTermIndex] = useState(0);
-  const currentTerm = SECURITY_TERMS[termIndex];
+  const currentTerm = terms[termIndex % terms.length];
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setTermIndex((currentIndex) => (currentIndex + 1) % SECURITY_TERMS.length);
+      setTermIndex((currentIndex) => (currentIndex + 1) % terms.length);
     }, 2000);
 
     return () => window.clearInterval(interval);
-  }, []);
+  }, [terms.length]);
 
   return (
     <span className={currentTerm.length >= 13 ? "block text-[0.84em]" : "block"} aria-live="polite">
